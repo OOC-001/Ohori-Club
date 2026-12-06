@@ -5,41 +5,49 @@ import urllib.request
 import urllib.error
 from datetime import datetime
 
-API_KEY = os.environ.get("GARMIN_API_KEY")
-BASE_URL = "https://personal.connectapi.garmin.com"
+API_KEY = (os.environ.get("GARMIN_API_KEY") or "").strip()
+BASE_URL = "https://garmin.com"
 DATA_FILE = "data/training_data.json"
 
-def api_request(endpoint, method="GET", headers=None):
+def api_request(endpoint, method="GET", headers=None, data=None):
     url = f"{BASE_URL}{endpoint}"
-    req = urllib.request.Request(url, method=method)
-    req.add_header("User-Agent", "Mozilla/5.0")
+    req = urllib.request.Request(url, data=data, method=method)
+    req.add_header("User-Agent", "GarminPersonalAPIClient/1.0")
+    req.add_header("Accept", "application/json, text/plain, */*")
     if headers:
         for k, v in headers.items():
             req.add_header(k, v)
     try:
         with urllib.request.urlopen(req, timeout=30) as res:
-            return json.loads(res.read().decode("utf-8"))
+            raw_text = res.read().decode("utf-8").strip()
+            if not raw_text:
+                return ""
+            try:
+                return json.loads(raw_text)
+            except json.JSONDecodeError:
+                # JSONではなく生のトークン文字列が返ってきた場合はそのまま返す
+                return raw_text
     except urllib.error.HTTPError as e:
-        print(f"HTTP Error {e.code} for {endpoint}: {e.read().decode('utf-8', errors='ignore')}")
+        err_body = e.read().decode("utf-8", errors="ignore")
+        print(f"HTTP Error {e.code} for {endpoint}: {err_body}")
         return None
     except Exception as e:
         print(f"Request Error for {endpoint}: {e}")
         return None
 
 def get_access_token():
+    # POSTリクエストは空のバイト列(b"")を明示的に渡す
     res = api_request(
         "/personalapitoken-service/personal-api/personal-api-key/token",
         method="POST",
-        headers={
-            "Authorization": f"ApiKey {API_KEY}",
-            "Content-Type": "application/json"
-        }
+        headers={"Authorization": f"ApiKey {API_KEY}"},
+        data=b""
     )
     if res and isinstance(res, dict) and "access_token" in res:
         return res["access_token"]
-    elif isinstance(res, str):
+    elif res and isinstance(res, str) and len(res) > 10:
         return res
-    raise RuntimeError("アクセストークンの取得に失敗しました。GARMIN_API_KEYを確認してください。")
+    raise RuntimeError(f"アクセストークンの取得に失敗しました。レスポンス: {res}")
 
 def load_existing_data():
     if os.path.exists(DATA_FILE):
@@ -55,6 +63,7 @@ def main():
         raise ValueError("環境変数 GARMIN_API_KEY が設定されていません。")
 
     token = get_access_token()
+    print("アクセストークン取得成功！")
     auth_headers = {"Authorization": f"Bearer {token}"}
 
     existing_data = load_existing_data()
@@ -68,8 +77,8 @@ def main():
         headers=auth_headers
     )
 
-    if not activities:
-        print("アクティビティが取得できませんでした。")
+    if not activities or not isinstance(activities, list):
+        print(f"アクティビティ一覧の取得結果が想定外です: {type(activities)}")
         return
 
     new_count = 0
@@ -88,7 +97,7 @@ def main():
         detail_data = api_request(f"/activity-service/activity/{act_id}", headers=auth_headers)
 
         laps = []
-        if splits_data and "lapDTOs" in splits_data:
+        if isinstance(splits_data, dict) and "lapDTOs" in splits_data:
             for idx, lap in enumerate(splits_data["lapDTOs"], 1):
                 dist = lap.get("distance", 0)
                 dur = lap.get("duration", 0)
@@ -104,7 +113,7 @@ def main():
                     "avgCadence": lap.get("averageRunningCadenceInStepsPerMinute")
                 })
 
-        summary = detail_data.get("summaryDTO", {}) if detail_data else {}
+        summary = detail_data.get("summaryDTO", {}) if isinstance(detail_data, dict) else {}
         dist_m = act.get("distance", 0)
         dur_s = act.get("duration", 0)
         avg_pace_sec = (dur_s / (dist_m / 1000.0)) if dist_m > 0 else 0
