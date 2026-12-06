@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Garmin AI Run Coach</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Run Coach">
+<link rel="apple-touch-icon" href="./icon.png">
+<link rel="icon" type="image/png" href="./icon.png">
+<style>
+  :root {
+    --bg: #0f172a; --card: #1e293b; --text: #f8fafc; --muted: #94a3b8;
+    --accent: #38bdf8; --green: #22c55e; --orange: #f59e0b; --red: #ef4444;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); padding: 16px; line-height: 1.5; }
+  .container { max-width: 680px; margin: 0 auto; }
+  header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; gap: 10px; }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .app-logo { width: 42px; height: 42px; border-radius: 10px; object-fit: cover; box-shadow: 0 2px 8px rgba(56,189,248,0.4); }
+  h1 { font-size: 1.15rem; color: var(--accent); line-height: 1.2; }
+  .sync-info { font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
+  .btn { background: var(--accent); color: #0f172a; border: none; padding: 10px 14px; border-radius: 8px; font-weight: bold; font-size: 0.85rem; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; text-decoration: none; }
+  .btn-outline { background: transparent; border: 1px solid var(--accent); color: var(--accent); }
+  .card { background: var(--card); border-radius: 12px; padding: 16px; margin-bottom: 16px; box-shadow: 0 4px 6px rgba(0,0,0,0.3); }
+  .card h2 { font-size: 1rem; margin-bottom: 12px; border-left: 4px solid var(--accent); padding-left: 8px; }
+  .hakata-card { background: linear-gradient(135deg, #1e293b 0%, #172554 100%); border: 1px solid #38bdf8; }
+  .hakata-msg { font-size: 0.92rem; color: #f8fafc; background: rgba(15, 23, 42, 0.75); padding: 12px; border-radius: 8px; border-left: 4px solid #f59e0b; line-height: 1.6; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  label { display: block; font-size: 0.75rem; color: var(--muted); margin-bottom: 4px; }
+  input, select { width: 100%; padding: 9px 8px; border-radius: 6px; border: 1px solid #334155; background: #0f172a; color: var(--text); font-size: 0.9rem; min-height: 40px; }
+  input[type="date"] { -webkit-appearance: none; appearance: none; display: block; }
+  .time-selects { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4px; }
+  .stat-box { background: #0f172a; padding: 10px; border-radius: 8px; text-align: center; }
+  .stat-val { font-size: 1.02rem; font-weight: bold; color: var(--accent); }
+  .stat-lbl { font-size: 0.7rem; color: var(--muted); }
+  .menu-item { background: #0f172a; border-left: 3px solid var(--green); padding: 12px; border-radius: 8px; margin-bottom: 10px; }
+  .menu-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+  .menu-title { font-weight: bold; font-size: 0.95rem; color: var(--green); }
+  .badges { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; }
+  .badge-pace { background: rgba(56, 189, 248, 0.15); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.4); padding: 2px 8px; border-radius: 99px; font-size: 0.75rem; font-weight: bold; }
+  .badge-hr { background: rgba(244, 63, 94, 0.15); color: #fb7185; border: 1px solid rgba(244, 63, 94, 0.4); padding: 2px 8px; border-radius: 99px; font-size: 0.75rem; font-weight: bold; }
+  .menu-desc { font-size: 0.82rem; color: #cbd5e1; }
+  .zone-row { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px solid #1e293b; font-size: 0.8rem; }
+  .zone-row:last-child { border-bottom: none; }
+  .act-item { border-bottom: 1px solid #334155; padding: 12px 0; cursor: pointer; }
+  .act-item:last-child { border-bottom: none; }
+  .act-header { display: flex; justify-content: space-between; font-weight: bold; font-size: 0.95rem; }
+  .act-meta { font-size: 0.8rem; color: var(--muted); margin-top: 4px; display: flex; gap: 12px; flex-wrap: wrap; }
+  .lap-table { width: 100%; border-collapse: collapse; font-size: 0.78rem; margin-top: 10px; background: #0f172a; border-radius: 6px; overflow: hidden; }
+  .lap-table th, .lap-table td { padding: 6px 8px; text-align: right; border-bottom: 1px solid #1e293b; }
+  .lap-table th { background: #334155; color: var(--text); }
+  .lap-table th:first-child, .lap-table td:first-child { text-align: center; }
+  .hidden { display: none; }
+  .demo-badge { background: #f59e0b; color: #0f172a; font-size: 0.68rem; font-weight: bold; padding: 1px 6px; border-radius: 4px; margin-left: 4px; }
+  .status-banner { background: #334155; color: #f8fafc; font-size: 0.8rem; padding: 10px 12px; border-radius: 8px; margin-bottom: 12px; display: none; }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="brand">
+      <img src="./icon.png" alt="App Icon" class="app-logo" onerror="this.style.display='none'">
+      <div>
+        <h1>Garmin AI Run Coach</h1>
+        <div class="sync-info" id="lastUpdated">初期化中...</div>
+      </div>
+    </div>
+    <button type="button" class="btn btn-outline" onclick="handleSyncClick()">🔄 同期・更新</button>
+  </header>
+
+  <div id="statusBanner" class="status-banner"></div>
+
+  <!-- 博多弁コーチ講評 -->
+  <div class="card hakata-card">
+    <h2>🔥 博多弁コーチの最新ラン講評</h2>
+    <div class="hakata-msg" id="hakataComment">走行データを分析中ばい…</div>
+  </div>
+
+  <!-- ターゲットレース＆練習条件設定 -->
+  <div class="card">
+    <h2>🎯 ターゲットレース＆練習条件</h2>
+    <div class="grid-2" style="margin-bottom: 10px;">
+      <div>
+        <label>種目</label>
+        <select id="raceType">
+          <option value="5">5km</option>
+          <option value="10">10km</option>
+          <option value="21.0975">ハーフマラソン</option>
+          <option value="42.195" selected>フルマラソン</option>
+        </select>
+      </div>
+      <div>
+        <label>レース開催日（タップでカレンダー）</label>
+        <input type="date" id="raceDate">
+      </div>
+    </div>
+
+    <div style="margin-bottom: 10px;">
+      <label>目標タイム（時間 / 分 / 秒 を選択）</label>
+      <div class="time-selects">
+        <select id="targetHour"></select>
+        <select id="targetMin"></select>
+        <select id="targetSec"></select>
+      </div>
+    </div>
+
+    <div class="grid-3" style="margin-bottom: 12px;">
+      <div>
+        <label>練習日数 / 週</label>
+        <select id="daysPerWeek">
+          <option value="2">週2日</option>
+          <option value="3">週3日</option>
+          <option value="4" selected>週4日</option>
+          <option value="5">週5日</option>
+          <option value="6">週6日</option>
+        </select>
+      </div>
+      <div>
+        <label>練習強度（5段階）</label>
+        <select id="intensityLevel">
+          <option value="1">Lv.1 やさしめ</option>
+          <option value="2">Lv.2 少し控えめ</option>
+          <option value="3" selected>Lv.3 標準バランス</option>
+          <option value="4">Lv.4 しっかり追い込み</option>
+          <option value="5">Lv.5 ハード（記録狙い）</option>
+        </select>
+      </div>
+      <div>
+        <label>使用するAI</label>
+        <select id="aiProvider">
+          <option value="Claude" selected>Claude</option>
+          <option value="Gemini">Gemini</option>
+          <option value="ChatGPT">ChatGPT</option>
+        </select>
+      </div>
+    </div>
+
+    <button type="button" class="btn" style="width:100%; justify-content:center;" onclick="saveGoalAndGenerate()">設定を保存して練習メニューを更新</button>
+  </div>
+
+  <!-- コンディション＆目安 -->
+  <div class="card">
+    <h2>📊 前週実績＆目標ペース・心拍目安</h2>
+    <div class="grid-3" style="margin-bottom: 12px;">
+      <div class="stat-box"><div class="stat-val" id="daysLeft">-</div><div class="stat-lbl">レースまで残り</div></div>
+      <div class="stat-box"><div class="stat-val" id="weeklyDist">-</div><div class="stat-lbl">前週の走行距離</div></div>
+      <div class="stat-box"><div class="stat-val" id="targetPace">-</div><div class="stat-lbl">目標レースペース</div></div>
+    </div>
+    <div id="trainingZones" style="background:#0f172a; padding:10px 12px; border-radius:8px;"></div>
+  </div>
+
+  <!-- 今週の提案メニュー -->
+  <div class="card">
+    <h2>🔥 今週の推奨トレーニングメニュー</h2>
+    <p id="coachComment" style="font-size: 0.84rem; color: #cbd5e1; margin-bottom: 12px; background:#0f172a; padding:10px; border-radius:8px;"></p>
+    <div id="workoutPlan"></div>
+    <button type="button" id="aiCopyBtn" class="btn btn-outline" style="width:100%; justify-content:center; margin-top:8px;" onclick="copyAIPrompt()">📋 全データ＆強度設定をコピーしてClaudeに相談</button>
+  </div>
+
+  <!-- 走行履歴 -->
+  <div class="card">
+    <h2>👟 Garmin 走行履歴（タップでラップ詳細）</h2>
+    <div id="activityList"></div>
+  </div>
+</div>
+
+<script>
+let allActivities = [];
+let isDemoMode = false;
+
+const INTENSITY_CONFIG = {
+  1: { name: "Lv.1 やさしめ", distScale: 0.75, paceOffset: 10, desc: "ケガ予防・疲労抜き最優先。ジョグ中心で無理なく継続する設定" },
+  2: { name: "Lv.2 少し控えめ", distScale: 0.85, paceOffset: 5, desc: "体調に配慮しつつ基礎スタミナを積み上げる控えめ設定" },
+  3: { name: "Lv.3 標準バランス", distScale: 1.00, paceOffset: 0, desc: "ポイント練習とジョグをバランス良く組み合わせる王道設定" },
+  4: { name: "Lv.4 しっかり追い込み", distScale: 1.15, paceOffset: -4, desc: "目標達成に向けて質・量ともに一段階引き上げる強化設定" },
+  5: { name: "Lv.5 ハード（記録狙い）", distScale: 1.30, paceOffset: -8, desc: "自己ベスト更新を狙い高強度インターバルとロング走を課す攻めの設定" }
+};
+
+const DEMO_ACTIVITIES = [
+  {
+    activityId: 9001,
+    activityName: "大濠公園 閾値走 10km (サンプル)",
+    startTimeLocal: new Date(Date.now() - 86400000 * 1).toISOString().slice(0,19).replace('T',' '),
+    distanceKm: 10.0,
+    durationSec: 2760,
+    avgPaceSecPerKm: 276,
+    avgHR: 162,
+    maxHR: 176,
+    aerobicTE: 3.8,
+    laps: [
+      { lapIndex: 1, distanceMeters: 2000, durationSec: 600, avgPaceSecPerKm: 300, avgHR: 145, avgCadence: 176 },
+      { lapIndex: 2, distanceMeters: 6000, durationSec: 1590, avgPaceSecPerKm: 265, avgHR: 169, avgCadence: 184 },
+      { lapIndex: 3, distanceMeters: 2000, durationSec: 570, avgPaceSecPerKm: 285, avgHR: 156, avgCadence: 178 }
+    ]
+  },
+  {
+    activityId: 9002,
+    activityName: "室見川 早朝イージージョグ (サンプル)",
+    startTimeLocal: new Date(Date.now() - 86400000 * 3).toISOString().slice(0,19).replace('T',' '),
+    distanceKm: 8.5,
+    durationSec: 2890,
+    avgPaceSecPerKm: 340,
+    avgHR: 138,
+    maxHR: 147,
+    aerobicTE: 2.6,
+    laps: [
+      { lapIndex: 1, distanceMeters: 5000, durationSec: 1725, avgPaceSecPerKm: 345, avgHR: 136, avgCadence: 172 },
+      { lapIndex: 2, distanceMeters: 3500, durationSec: 1165, avgPaceSecPerKm: 333, avgHR: 141, avgCadence: 174 }
+    ]
+  },
+  {
+    activityId: 9003,
+    activityName: "週末 ロング走 20km (サンプル)",
+    startTimeLocal: new Date(Date.now() - 86400000 * 5).toISOString().slice(0,19).replace('T',' '),
+    distanceKm: 20.0,
+    durationSec: 6200,
+    avgPaceSecPerKm: 310,
+    avgHR: 151,
+    maxHR: 168,
+    aerobicTE: 4.1,
+    laps: [
+      { lapIndex: 1, distanceMeters: 10000, durationSec: 3150, avgPaceSecPerKm: 315, avgHR: 146, avgCadence: 176 },
+      { lapIndex: 2, distanceMeters: 10000, durationSec: 3050, avgPaceSecPerKm: 305, avgHR: 156, avgCadence: 180 }
+    ]
+  }
+];
+
+function initTimeSelectors() {
+  const hSel = document.getElementById('targetHour');
+  const mSel = document.getElementById('targetMin');
+  const sSel = document.getElementById('targetSec');
+  for (let h = 0; h <= 7; h++) hSel.add(new Option(`${h}時間`, h));
+  for (let m = 0; m <= 59; m++) mSel.add(new Option(`${m.toString().padStart(2,'0')}分`, m));
+  for (let s = 0; s <= 59; s += 5) sSel.add(new Option(`${s.toString().padStart(2,'0')}秒`, s));
+  hSel.value = "3"; mSel.value = "30"; sSel.value = "0";
+}
+
+function formatPace(secPerKm) {
+  if (!secPerKm || secPerKm <= 0) return "-";
+  const m = Math.floor(secPerKm / 60);
+  const s = Math.round(secPerKm % 60);
+  return `${m}:${s.toString().padStart(2, '0')}/km`;
+}
+
+function formatDuration(sec) {
+  if (!sec || sec <= 0) return "0:00";
+  const h = Math.floor(sec / 3600);
+  const m = Math.floor((sec % 3600) / 60);
+  const s = Math.round(sec % 60);
+  return h > 0 ? `${h}:${m.toString().padStart(2,'0')}:${s.toString().padStart(2,'0')}` : `${m}:${s.toString().padStart(2,'0')}`;
+}
+
+function getTargetSeconds() {
+  const h = parseInt(document.getElementById('targetHour').value || "3", 10);
+  const m = parseInt(document.getElementById('targetMin').value || "30", 10);
+  const s = parseInt(document.getElementById('targetSec').value || "0", 10);
+  return h * 3600 + m * 60 + s;
+}
+
+function getTargetTimeString() {
+  const h = document.getElementById('targetHour').value;
+  const m = document.getElementById('targetMin').value.padStart(2, '0');
+  const s = document.getElementById('targetSec').value.padStart(2, '0');
+  return `${h}:${m}:${s}`;
+}
+
+function loadSettings() {
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem('garminGoalV3') || '{}'); } catch (e) {}
+  if (saved.raceType) document.getElementById('raceType').value = saved.raceType;
+  if (saved.targetHour !== undefined) document.getElementById('targetHour').value = saved.targetHour;
+  if (saved.targetMin !== undefined) document.getElementById('targetMin').value = saved.targetMin;
+  if (saved.targetSec !== undefined) document.getElementById('targetSec').value = saved.targetSec;
+  if (saved.daysPerWeek) document.getElementById('daysPerWeek').value = saved.daysPerWeek;
+  if (saved.intensityLevel) document.getElementById('intensityLevel').value = saved.intensityLevel;
+  if (saved.aiProvider) document.getElementById('aiProvider').value = saved.aiProvider;
+
+  if (saved.raceDate) {
+    document.getElementById('raceDate').value = saved.raceDate;
+  } else {
+    const d = new Date();
+    d.setDate(d.getDate() + 56);
+    document.getElementById('raceDate').value = d.toISOString().split('T')[0];
+  }
+}
+
+function saveGoalAndGenerate() {
+  const goal = {
+    raceType: document.getElementById('raceType').value,
+    targetHour: document.getElementById('targetHour').value,
+    targetMin: document.getElementById('targetMin').value,
+    targetSec: document.getElementById('targetSec').value,
+    raceDate: document.getElementById('raceDate').value,
+    daysPerWeek: document.getElementById('daysPerWeek').value,
+    intensityLevel: document.getElementById('intensityLevel').value,
+    aiProvider: document.getElementById('aiProvider').value
+  };
+  try { localStorage.setItem('garminGoalV3', JSON.stringify(goal)); } catch (e) {}
+  generateCoaching();
+
+  const banner = document.getElementById('statusBanner');
+  banner.style.display = 'block';
+  banner.textContent = `✅ 設定を反映しました（${goal.daysPerWeek}日/週・${INTENSITY_CONFIG[goal.intensityLevel].name}・${goal.aiProvider}連携）`;
+  setTimeout(() => { banner.style.display = 'none'; }, 3500);
+}
+
+function handleSyncClick() {
+  const banner = document.getElementById('statusBanner');
+  banner.style.display = 'block';
+  if (location.protocol === 'file:' || isDemoMode) {
+    banner.innerHTML = `ℹ️ 現在は<strong>スマホ試用モード（サンプルデータ）</strong>で動作中です。GitHub Pagesへアップロードすると最新のGarminデータが自動反映されます。`;
+  } else {
+    banner.textContent = `🔄 最新データを再読み込みしました。手動同期はGitHubリポジトリの「Actions」タブから実行できます。`;
+    fetchLiveJson();
+  }
+  setTimeout(() => { banner.style.display = 'none'; }, 5000);
+}
+
+function generateHakataComment() {
+  const box = document.getElementById('hakataComment');
+  if (!allActivities.length) {
+    box.textContent = "まだ走行データが入っとらんばい！まずは1本走ってGarminば同期してみらんね、全力で応援するけん！";
+    return;
+  }
+
+  const latest = allActivities[0];
+  const dist = latest.distanceKm || 0;
+  const paceStr = formatPace(latest.avgPaceSecPerKm);
+  const paceSec = latest.avgPaceSecPerKm || 360;
+  const hr = latest.avgHR;
+  const te = latest.aerobicTE;
+  const dateStr = latest.startTimeLocal ? latest.startTimeLocal.slice(5, 10).replace('-', '/') : '直近';
+
+  let msg = `【${dateStr}：${latest.activityName}（${dist}km / ${paceStr}）】<br>`;
+
+  if (dist >= 20) {
+    msg += `うわっ、${dist}kmも走り切ったと！？ばりすごかやん！！これだけの距離ばしっかり踏めとるならスタミナはもう本物ばい！脚ばようケアして、自信ば持って次もいこうや！`;
+  } else if (paceSec <= 275 || (te && te >= 3.7)) {
+    msg += `平均ペース${paceStr}${te ? `・有酸素TE ${te}` : ''}って、なんばしよっとかと思うくらいキレキレやん！きつかろうばってん、この追い込みが本番の粘りに直結するばい。最高に仕上がっとるね！`;
+  } else if (hr && hr <= 145) {
+    msg += `平均心拍${hr}bpmで${dist}kmば余裕もってまとめとるね〜！心拍ば上げすぎずに土台ば作る練習が一番大事やけん、ばり賢い走り方ばしとるばい！この調子で積み上げていこう！`;
+  } else {
+    msg += `${dist}kmばしっかり走り切ってえらか〜！コツコツ継続しとるのが一番の強みやけんね。一歩一歩確実に目標タイムに近づいとるばい、次も楽しく走ろうや！`;
+  }
+
+  box.innerHTML = msg;
+}
+
+function generateCoaching() {
+  const distKm = parseFloat(document.getElementById('raceType').value);
+  const targetSec = getTargetSeconds();
+  const daysPerWeek = parseInt(document.getElementById('daysPerWeek').value, 10);
+  const intensityLv = parseInt(document.getElementById('intensityLevel').value, 10);
+  const lvCfg = INTENSITY_CONFIG[intensityLv] || INTENSITY_CONFIG[3];
+  const aiProvider = document.getElementById('aiProvider').value;
+
+  document.getElementById('aiCopyBtn').textContent = `📋 全データ＆強度設定をコピーして${aiProvider}に相談`;
+
+  const raceDate = new Date(document.getElementById('raceDate').value);
+  const today = new Date();
+  const daysLeft = Math.max(0, Math.ceil((raceDate - today) / (1000 * 60 * 60 * 24)));
+  const weeksLeft = Math.ceil(daysLeft / 7);
+
+  const detectedMaxHR = Math.max(175, ...allActivities.map(a => a.maxHR || 0));
+  const hrRange = (lowPct, highPct) => `${Math.round(detectedMaxHR * lowPct)}〜${Math.round(detectedMaxHR * highPct)} bpm`;
+
+  const racePace = targetSec / distKm;
+  const baseThreshold = distKm >= 40 ? racePace - 18 : (distKm >= 20 ? racePace - 5 : racePace + 10);
+  const thresholdPace = baseThreshold + lvCfg.paceOffset;
+  const intervalPace = thresholdPace - 22;
+  const easyPaceLow = racePace + 40;
+  const easyPaceHigh = racePace + 65;
+
+  const sevenDaysAgo = new Date();
+  sevenDaysAgo.setDate(today.getDate() - 7);
+  const recentActs = allActivities.filter(a => new Date(a.startTimeLocal) >= sevenDaysAgo);
+  const prevWeekDist = recentActs.reduce((sum, a) => sum + (a.distanceKm || 0), 0);
+  const prevWeekRuns = recentActs.length;
+  const prevLongestRun = recentActs.reduce((max, a) => Math.max(max, a.distanceKm || 0), 0);
+  const highLoadCount = recentActs.filter(a => (a.aerobicTE || 0) >= 3.5).length;
+
+  document.getElementById('daysLeft').textContent = `${daysLeft}日 (${weeksLeft}週)`;
+  document.getElementById('weeklyDist').textContent = `${prevWeekDist.toFixed(1)}km (${prevWeekRuns}回)`;
+  document.getElementById('targetPace').textContent = formatPace(racePace);
+
+  document.getElementById('trainingZones').innerHTML = `
+    <div class="zone-row"><span>🟢 <b>E（ジョグ・LSD）</b></span><span><span class="badge-pace">${formatPace(easyPaceLow)}〜${formatPace(easyPaceHigh)}</span> <span class="badge-hr">❤️ ${hrRange(0.65, 0.78)}</span></span></div>
+    <div class="zone-row"><span>🟡 <b>M（レース目標）</b></span><span><span class="badge-pace">${formatPace(racePace)}</span> <span class="badge-hr">❤️ ${hrRange(0.80, 0.87)}</span></span></div>
+    <div class="zone-row"><span>🟠 <b>T（閾値走・LT）</b></span><span><span class="badge-pace">${formatPace(thresholdPace)}</span> <span class="badge-hr">❤️ ${hrRange(0.88, 0.92)}</span></span></div>
+    <div class="zone-row"><span>🔴 <b>I（インターバル）</b></span><span><span class="badge-pace">${formatPace(intervalPace)}</span> <span class="badge-hr">❤️ ${hrRange(0.93, 0.98)}</span></span></div>
+  `;
+
+  const scaleDist = (km) => Math.max(3, Math.round(km * lvCfg.distScale));
+  const baseLong = prevLongestRun > 0 ? Math.min(distKm >= 40 ? 30 : 20, Math.max(10, Math.round(prevLongestRun * 1.1))) : (distKm >= 40 ? 20 : 12);
+  const recommendedLong = scaleDist(baseLong);
+  const intervalReps = intensityLv <= 2 ? 4 : (intensityLv === 3 ? 5 : (intensityLv === 4 ? 6 : 7));
+
+  let phase = "基礎構築期";
+  let comment = `【設定：${lvCfg.name} / 週${daysPerWeek}日】前週実績は ${prevWeekDist.toFixed(1)}km（最長 ${prevLongestRun.toFixed(1)}km・高強度 ${highLoadCount}回）。`;
+  let workouts = [];
+
+  if (weeksLeft <= 2) {
+    phase = "調整期（テーパリング）";
+    comment += `レース残り${daysLeft}日。疲労を完全に抜くため距離を絞り、キレだけを確認します。`;
+    workouts.push({
+      title: "1日目：レースペース刺激走",
+      pace: `${formatPace(racePace)}`,
+      hr: `${hrRange(0.80, 0.86)}`,
+      desc: `アップ15分 → 目標レースペースで ${scaleDist(4)}km → ダウン10分。余裕を持ってリズム確認。`
+    });
+    for (let d = 2; d <= daysPerWeek; d++) {
+      workouts.push({
+        title: `${d}日目：疲労抜きイージージョグ`,
+        pace: `${formatPace(easyPaceLow)}〜${formatPace(easyPaceHigh)}`,
+        hr: `${hrRange(0.62, 0.74)}`,
+        desc: `30〜40分の軽いジョグ＋ストレッチ。息が弾まないペースを厳守。`
+      });
+    }
+  } else if (weeksLeft <= 6) {
+    phase = "レース実践期";
+    comment += `本番ペースへの耐性とスタミナ仕上げの時期です。`;
+    workouts.push({
+      title: "1日目（ポイント①）：Mペース実践持続走",
+      pace: `${formatPace(racePace)}`,
+      hr: `${hrRange(0.80, 0.87)}`,
+      desc: `目標ペースで ${scaleDist(distKm >= 40 ? 16 : (distKm >= 20 ? 10 : 5))}km。後半の心拍上昇とラップ落ち込みを抑制。`
+    });
+    if (daysPerWeek >= 3 && intensityLv >= 2) {
+      workouts.push({
+        title: "2日目（ポイント②）：クルーズインターバル（閾値）",
+        pace: `${formatPace(thresholdPace)}`,
+        hr: `${hrRange(0.88, 0.92)}`,
+        desc: `2000m × ${intensityLv >= 4 ? 4 : 3}本（レスト90秒ジョグ）。乳酸処理能力を高めます。`
+      });
+    }
+    if (daysPerWeek >= 4) {
+      workouts.push({
+        title: `${workouts.length + 1}日目（週末ロング）：スタミナ持久走`,
+        pace: `${formatPace(easyPaceLow)}〜${formatPace(easyPaceHigh)}`,
+        hr: `${hrRange(0.68, 0.78)}`,
+        desc: `前週最長(${prevLongestRun}km)と強度設定を踏まえ ${recommendedLong}km のロング走。`
+      });
+    }
+    while (workouts.length < daysPerWeek) {
+      workouts.push({
+        title: `${workouts.length + 1}日目（つなぎ）：回復Eジョグ`,
+        pace: `${formatPace(easyPaceLow)}〜${formatPace(easyPaceHigh)}`,
+        hr: `${hrRange(0.65, 0.75)}`,
+        desc: `${scaleDist(8)}km（約45〜55分）の会話できるジョグで毛細血管を活性化。`
+      });
+    }
+  } else {
+    phase = "有酸素ベース＆スピード強化期";
+    comment += `VO2Max（最大酸素摂取量）と有酸素ベースを引き上げる時期です。`;
+    if (intensityLv === 1) {
+      workouts.push({
+        title: "1日目（ポイント①）：ビルドアップ走",
+        pace: `${formatPace(easyPaceLow)} → ${formatPace(thresholdPace)}`,
+        hr: `${hrRange(0.70, 0.88)}`,
+        desc: `${scaleDist(8)}kmを前半ゆっくり入り、ラスト2kmだけ閾値ペースまで自然に上げます。`
+      });
+    } else {
+      workouts.push({
+        title: "1日目（ポイント①）：VO2Maxインターバル",
+        pace: `${formatPace(intervalPace)}`,
+        hr: `${hrRange(0.93, 0.98)}`,
+        desc: `1000m × ${intervalReps}本（つなぎ400mジョグ）。心肺機能の最大値を引き上げます。`
+      });
+    }
+    if (daysPerWeek >= 3) {
+      workouts.push({
+        title: "2日目（ポイント②）：閾値走（テンポラン）",
+        pace: `${formatPace(thresholdPace)}`,
+        hr: `${hrRange(0.88, 0.92)}`,
+        desc: `${scaleDist(6)}km（約25〜30分）の一定ペース持続走。フォームとピッチを安定させます。`
+      });
+    }
+    if (daysPerWeek >= 4) {
+      workouts.push({
+        title: `${workouts.length + 1}日目（週末ロング）：LSD持久走`,
+        pace: `${formatPace(easyPaceLow)}〜${formatPace(easyPaceHigh)}`,
+        hr: `${hrRange(0.65, 0.76)}`,
+        desc: `前週実績を踏まえた ${recommendedLong}km のゆっくりロング走で脂質代謝を強化。`
+      });
+    }
+    while (workouts.length < daysPerWeek) {
+      workouts.push({
+        title: `${workouts.length + 1}日目（つなぎ）：有酸素Eジョグ`,
+        pace: `${formatPace(easyPaceLow)}〜${formatPace(easyPaceHigh)}`,
+        hr: `${hrRange(0.65, 0.75)}`,
+        desc: `${scaleDist(8)}kmのイージージョグ。心拍ゾーン2〜3をキープ。`
+      });
+    }
+  }
+
+  if (highLoadCount >= 3) {
+    comment += " ⚠️ 前週に高強度練習(TE3.5以上)が3回以上あるため、今週は設定ペースより10秒/kmほど落として疲労回復を優先してください。";
+  }
+
+  document.getElementById('coachComment').textContent = `【現在：${phase}】${comment}`;
+  document.getElementById('workoutPlan').innerHTML = workouts.map(w => `
+    <div class="menu-item">
+      <div class="menu-header">
+        <div class="menu-title">${w.title}</div>
+      </div>
+      <div class="badges">
+        <span class="badge-pace">⚡ 設定ペース: ${w.pace}</span>
+        <span class="badge-hr">❤️ 目標心拍: ${w.hr}</span>
+      </div>
+      <div class="menu-desc">${w.desc}</div>
+    </div>
+  `).join('');
+}
+
+function renderActivities() {
+  const listEl = document.getElementById('activityList');
+  listEl.innerHTML = allActivities.slice(0, 30).map((act, i) => {
+    const rows = (act.laps || []).map(l =>
+      `<tr><td>${l.lapIndex}</td><td>${(l.distanceMeters/1000).toFixed(2)}km</td><td>${formatDuration(l.durationSec)}</td><td>${formatPace(l.avgPaceSecPerKm)}</td><td>${l.avgHR || '-'}</td><td>${l.avgCadence ? Math.round(l.avgCadence) : '-'}</td></tr>`
+    ).join('');
+
+    const lapsHtml = rows
+      ? `<table class="lap-table"><thead><tr><th>Lap</th><th>距離</th><th>タイム</th><th>ペース</th><th>平均HR</th><th>ピッチ</th></tr></thead><tbody>${rows}</tbody></table>`
+      : `<div style="font-size:0.78rem; color:var(--muted); margin-top:6px;">ラップデータなし</div>`;
+
+    return `
+      <div class="act-item" onclick="document.getElementById('lap-${i}').classList.toggle('hidden')">
+        <div class="act-header">
+          <span>${act.startTimeLocal ? act.startTimeLocal.slice(0, 10) : ''} ${act.activityName}</span>
+          <span style="color:var(--accent);">${act.distanceKm} km</span>
+        </div>
+        <div class="act-meta">
+          <span>⏱ ${formatDuration(act.durationSec)}</span>
+          <span>⚡ ${formatPace(act.avgPaceSecPerKm)}</span>
+          <span>❤️ 平均${act.avgHR || '-'} / 最大${act.maxHR || '-'}</span>
+          ${act.aerobicTE ? `<span>📈 有酸素TE: ${act.aerobicTE}</span>` : ''}
+        </div>
+        <div id="lap-${i}" class="hidden">${lapsHtml}</div>
+      </div>
+    `;
+  }).join('');
+}
+
+function copyAIPrompt() {
+  const distKm = document.getElementById('raceType').value;
+  const targetTime = getTargetTimeString();
+  const raceDate = document.getElementById('raceDate').value;
+  const daysPerWeek = document.getElementById('daysPerWeek').value;
+  const intensityLv = parseInt(document.getElementById('intensityLevel').value, 10);
+  const lvCfg = INTENSITY_CONFIG[intensityLv] || INTENSITY_CONFIG[3];
+  const aiProvider = document.getElementById('aiProvider').value;
+  const recent10 = allActivities.slice(0, 10);
+
+  const text = `${aiProvider}への依頼：
+私はGarmin（Forerunner 965）を使用しているランナーです。
+以下のターゲットレース目標・希望練習日数・練習強度レベル、および直近の走行データ（ラップ・心拍・トレーニング効果含む）をもとに、今週〜来週の具体的な練習メニュー（各練習の設定ペース・目標心拍数・本数・休息時間）を提案してください。
+※講評やアドバイスは「博多弁強め」でポジティブにお願いします！
+
+【ターゲットレース・練習条件】
+・種目: ${distKm}km
+・目標タイム: ${targetTime}
+・開催日: ${raceDate}
+・週間の練習可能日数: 週${daysPerWeek}日
+・希望練習強度: ${lvCfg.name}（${lvCfg.desc}）
+
+【直近の走行データ(JSON)】
+${JSON.stringify(recent10, null, 2)}`;
+
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => {
+      alert(`${aiProvider}用の指示文と直近データ（強度：${lvCfg.name}・博多弁講評指定）をコピーしました！そのまま${aiProvider}に貼り付けてください。`);
+    }).catch(() => fallbackCopy(text, aiProvider));
+  } else {
+    fallbackCopy(text, aiProvider);
+  }
+}
+
+function fallbackCopy(text, aiProvider) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  document.body.appendChild(ta);
+  ta.select();
+  document.execCommand('copy');
+  document.body.removeChild(ta);
+  alert(`${aiProvider}用の指示文とデータをコピーしました！`);
+}
+
+async function fetchLiveJson() {
+  const params = new URLSearchParams(window.location.search);
+  const customFile = params.get('user') ? `data/${params.get('user')}.json` : 'data/training_data.json';
+  try {
+    const res = await fetch(`./${customFile}?t=${Date.now()}`);
+    if (res.ok) {
+      const data = await res.json();
+      if (data.activities && data.activities.length > 0) {
+        allActivities = data.activities;
+        isDemoMode = false;
+        document.getElementById('lastUpdated').textContent = `最終同期: ${data.last_updated || '完了'} (${allActivities.length}件)`;
+        generateHakataComment();
+        generateCoaching();
+        renderActivities();
+        return;
+      }
+    }
+  } catch (e) {}
+}
+
+function init() {
+  initTimeSelectors();
+  loadSettings();
+  allActivities = DEMO_ACTIVITIES;
+  isDemoMode = true;
+  document.getElementById('lastUpdated').innerHTML = `試用モード <span class="demo-badge">サンプル表示中</span>`;
+  generateHakataComment();
+  generateCoaching();
+  renderActivities();
+
+  if (location.protocol !== 'file:') {
+    fetchLiveJson();
+  }
+}
+
+init();
+</script>
+</body>
+</html>
