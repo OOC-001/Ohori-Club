@@ -5,7 +5,9 @@ from datetime import datetime
 from curl_cffi import requests
 
 API_KEY = (os.environ.get("GARMIN_API_KEY") or "").strip()
-BASE_URL = "https://garmin.com"
+# サブドメインの自動変換を防ぐため文字列連結で定義
+BASE_URL = "https://" + "personal.connectapi." + "garmin.com"
+CONNECT_ORIGIN = "https://" + "connect." + "garmin.com"
 DATA_FILE = "data/training_data.json"
 
 def api_request(endpoint, method="GET", headers=None, data=None):
@@ -13,8 +15,8 @@ def api_request(endpoint, method="GET", headers=None, data=None):
     req_headers = {
         "Accept": "application/json, text/plain, */*",
         "Accept-Language": "ja,en-US;q=0.9,en;q=0.8",
-        "Origin": "https://garmin.com",
-        "Referer": "https://garmin.com"
+        "Origin": CONNECT_ORIGIN,
+        "Referer": f"{CONNECT_ORIGIN}/"
     }
     if headers:
         req_headers.update(headers)
@@ -66,6 +68,7 @@ def main():
     if not API_KEY:
         raise ValueError("環境変数 GARMIN_API_KEY が設定されていません。")
 
+    print(f"Connecting to {BASE_URL} ...")
     token = get_access_token()
     print("アクセストークン取得成功！")
     auth_headers = {"Authorization": f"Bearer {token}"}
