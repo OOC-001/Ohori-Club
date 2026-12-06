@@ -1,9 +1,8 @@
 import os
 import json
 import time
-import urllib.request
-import urllib.error
 from datetime import datetime
+from curl_cffi import requests
 
 API_KEY = (os.environ.get("GARMIN_API_KEY") or "").strip()
 BASE_URL = "https://garmin.com"
@@ -11,32 +10,37 @@ DATA_FILE = "data/training_data.json"
 
 def api_request(endpoint, method="GET", headers=None, data=None):
     url = f"{BASE_URL}{endpoint}"
-    req = urllib.request.Request(url, data=data, method=method)
-    req.add_header("User-Agent", "GarminPersonalAPIClient/1.0")
-    req.add_header("Accept", "application/json, text/plain, */*")
+    req_headers = {
+        "Accept": "application/json, text/plain, */*",
+        "Accept-Language": "ja,en-US;q=0.9,en;q=0.8",
+        "Origin": "https://garmin.com",
+        "Referer": "https://garmin.com"
+    }
     if headers:
-        for k, v in headers.items():
-            req.add_header(k, v)
+        req_headers.update(headers)
+
     try:
-        with urllib.request.urlopen(req, timeout=30) as res:
-            raw_text = res.read().decode("utf-8").strip()
-            if not raw_text:
-                return ""
-            try:
-                return json.loads(raw_text)
-            except json.JSONDecodeError:
-                # JSONではなく生のトークン文字列が返ってきた場合はそのまま返す
-                return raw_text
-    except urllib.error.HTTPError as e:
-        err_body = e.read().decode("utf-8", errors="ignore")
-        print(f"HTTP Error {e.code} for {endpoint}: {err_body}")
-        return None
+        if method == "POST":
+            res = requests.post(url, headers=req_headers, data=data or b"", impersonate="chrome120", timeout=30)
+        else:
+            res = requests.get(url, headers=req_headers, impersonate="chrome120", timeout=30)
+
+        if res.status_code >= 400:
+            print(f"HTTP Error {res.status_code} for {endpoint}: {res.text[:300]}")
+            return None
+
+        raw_text = res.text.strip()
+        if not raw_text:
+            return ""
+        try:
+            return json.loads(raw_text)
+        except json.JSONDecodeError:
+            return raw_text
     except Exception as e:
         print(f"Request Error for {endpoint}: {e}")
         return None
 
 def get_access_token():
-    # POSTリクエストは空のバイト列(b"")を明示的に渡す
     res = api_request(
         "/personalapitoken-service/personal-api/personal-api-key/token",
         method="POST",
@@ -45,9 +49,9 @@ def get_access_token():
     )
     if res and isinstance(res, dict) and "access_token" in res:
         return res["access_token"]
-    elif res and isinstance(res, str) and len(res) > 10:
+    elif res and isinstance(res, str) and len(res) > 10 and not res.startswith("<"):
         return res
-    raise RuntimeError(f"アクセストークンの取得に失敗しました。レスポンス: {res}")
+    raise RuntimeError(f"アクセストークンの取得に失敗しました。レスポンス先頭: {str(res)[:200]}")
 
 def load_existing_data():
     if os.path.exists(DATA_FILE):
