@@ -20,6 +20,9 @@ jobs:
         with:
           python-version: '3.11'
 
+      - name: Install dependencies
+        run: pip install curl_cffi
+
       - name: Fetch Garmin Data
         env:
           GARMIN_API_KEY: ${{ secrets.GARMIN_API_KEY }}
