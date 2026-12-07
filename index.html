@@ -1,630 +1,1095 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Garmin AI Run Coach</title>
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Run Coach">
-<link rel="apple-touch-icon" href="./icon.png">
-<link rel="icon" type="image/png" href="./icon.png">
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src https://intervals.icu; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>大濠倶楽部</title>
+<link rel="icon" type="image/png" href="data:image/png;base64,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kDUh3t+755cff/DJoQNO0sKrqV2QtGhrqGJxO+T3Txw8GNLWFRtnaqsV5gx8ct1KWx8+KRViFhcPvrjs31f/fVJhoUqs9OyZ7adOCCFzvV7owqRFW3Ft23ZhKG+gsx/b3Gb9+UikIhpTkCCbx9d2Z1OTlJIIc3zeg+UX9p05DSBRUfyajgh2j54JLIkwYhhR09BVFS4V1M6M3PJoJGoYuqpm9Yz0bi72kRI4SI+ioKoCgIQuzWW1+5o1ppytrtp09MjCceMtIdRGSTznhKhVZfttI+lTVTubNUeP6FsRUjrHamZL3YOUUiF6/N23TdtWGbM450LYQlica4ydrK76zeq/651QmNjFxtTpU8G1NkcrUlPVo+XlO0+dvGHkqKDX55S7MqLdp08v/sPvj1aUe1RNyuwemK+AdNe6Pca5yPF63961Y/upE/8wcfLkwiE2558eOfz6ju0RI+lvctRLNhr6vv89d6XbT7xEhm2ZSaO+rA09Hk9DhVG2Wy/psu8+/uAqMU/ALxuO+5BZoKkzBodrVyxObd47HzByV9c116245jKHa24o61rXCFIXHa6lAYcLDddcQeqaK0hdcwWpa64gdc11K665bsU116245jKHay5zuOYKUtdcc92Ka65bca0DwOFurbjmag7XXLfimitIXXPdimvdzBwudbjmModrriB1zRWkrrluxTVXkLrmModrLjhc6xX2/wEznCYVMYWquQAAAABJRU5ErkJggg==">
+<link rel="apple-touch-icon" href="data:image/png;base64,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kDUh3t+755cff/DJoQNO0sKrqV2QtGhrqGJxO+T3Txw8GNLWFRtnaqsV5gx8ct1KWx8+KRViFhcPvrjs31f/fVJhoUqs9OyZ7adOCCFzvV7owqRFW3Ft23ZhKG+gsx/b3Gb9+UikIhpTkCCbx9d2Z1OTlJIIc3zeg+UX9p05DSBRUfyajgh2j54JLIkwYhhR09BVFS4V1M6M3PJoJGoYuqpm9Yz0bi72kRI4SI+ioKoCgIQuzWW1+5o1ppytrtp09MjCceMtIdRGSTznhKhVZfttI+lTVTubNUeP6FsRUjrHamZL3YOUUiF6/N23TdtWGbM450LYQlica4ydrK76zeq/651QmNjFxtTpU8G1NkcrUlPVo+XlO0+dvGHkqKDX55S7MqLdp08v/sPvj1aUe1RNyuwemK+AdNe6Pca5yPF63961Y/upE/8wcfLkwiE2558eOfz6ju0RI+lvctRLNhr6vv89d6XbT7xEhm2ZSaO+rA09Hk9DhVG2Wy/psu8+/uAqMU/ALxuO+5BZoKkzBodrVyxObd47HzByV9c116245jKHa24o61rXCFIXHa6lAYcLDddcQeqaK0hdcwWpa64gdc11K665bsU116245jKHay5zuOYKUtdcc92Ka65bca0DwOFurbjmag7XXLfimitIXXPdimvdzBwudbjmModrriB1zRWkrrluxTVXkLrmModrLjhc6xX2/wEznCYVMYWquQAAAABJRU5ErkJggg==">
+<meta name="apple-mobile-web-app-title" content="大濠倶楽部">
+<meta name="application-name" content="大濠倶楽部">
 <style>
-  :root {
-    --bg: #0f172a; --card: #1e293b; --text: #f8fafc; --muted: #94a3b8;
-    --accent: #38bdf8; --green: #22c55e; --orange: #f59e0b; --red: #ef4444;
+:root{
+  --bg:#eef2f4;--surface:#ffffff;--ink:#12202b;--sub:#5d6c78;--line:#d5dde2;
+  --accent:#0b7a75;--accent-ink:#ffffff;--bar:#9fd3cf;--danger:#b3261e;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#10181e;--surface:#18232b;--ink:#e8eff3;--sub:#93a3ae;--line:#2a3944;
+    --accent:#4fd1c5;--accent-ink:#06201d;--bar:#2c5a58;--danger:#ff8a80;color-scheme:dark;
   }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); padding: 16px; line-height: 1.5; }
-  .container { max-width: 680px; margin: 0 auto; }
-  header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; gap: 10px; }
-  .brand { display: flex; align-items: center; gap: 10px; }
-  .app-logo { width: 42px; height: 42px; border-radius: 10px; object-fit: cover; box-shadow: 0 2px 8px rgba(56,189,248,0.4); }
-  h1 { font-size: 1.15rem; color: var(--accent); line-height: 1.2; }
-  .sync-info { font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
-  .btn { background: var(--accent); color: #0f172a; border: none; padding: 10px 14px; border-radius: 8px; font-weight: bold; font-size: 0.85rem; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; text-decoration: none; }
-  .btn-outline { background: transparent; border: 1px solid var(--accent); color: var(--accent); }
-  .card { background: var(--card); border-radius: 12px; padding: 16px; margin-bottom: 16px; box-shadow: 0 4px 6px rgba(0,0,0,0.3); }
-  .card h2 { font-size: 1rem; margin-bottom: 12px; border-left: 4px solid var(--accent); padding-left: 8px; }
-  .hakata-card { background: linear-gradient(135deg, #1e293b 0%, #172554 100%); border: 1px solid #38bdf8; }
-  .hakata-msg { font-size: 0.92rem; color: #f8fafc; background: rgba(15, 23, 42, 0.75); padding: 12px; border-radius: 8px; border-left: 4px solid #f59e0b; line-height: 1.6; }
-  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-  label { display: block; font-size: 0.75rem; color: var(--muted); margin-bottom: 4px; }
-  input, select { width: 100%; padding: 9px 8px; border-radius: 6px; border: 1px solid #334155; background: #0f172a; color: var(--text); font-size: 0.9rem; min-height: 40px; }
-  input[type="date"] { -webkit-appearance: none; appearance: none; display: block; }
-  .time-selects { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4px; }
-  .stat-box { background: #0f172a; padding: 10px; border-radius: 8px; text-align: center; }
-  .stat-val { font-size: 1.02rem; font-weight: bold; color: var(--accent); }
-  .stat-lbl { font-size: 0.7rem; color: var(--muted); }
-  .menu-item { background: #0f172a; border-left: 3px solid var(--green); padding: 12px; border-radius: 8px; margin-bottom: 10px; }
-  .menu-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
-  .menu-title { font-weight: bold; font-size: 0.95rem; color: var(--green); }
-  .badges { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; }
-  .badge-pace { background: rgba(56, 189, 248, 0.15); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.4); padding: 2px 8px; border-radius: 99px; font-size: 0.75rem; font-weight: bold; }
-  .badge-hr { background: rgba(244, 63, 94, 0.15); color: #fb7185; border: 1px solid rgba(244, 63, 94, 0.4); padding: 2px 8px; border-radius: 99px; font-size: 0.75rem; font-weight: bold; }
-  .menu-desc { font-size: 0.82rem; color: #cbd5e1; }
-  .zone-row { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px solid #1e293b; font-size: 0.8rem; }
-  .zone-row:last-child { border-bottom: none; }
-  .act-item { border-bottom: 1px solid #334155; padding: 12px 0; cursor: pointer; }
-  .act-item:last-child { border-bottom: none; }
-  .act-header { display: flex; justify-content: space-between; font-weight: bold; font-size: 0.95rem; }
-  .act-meta { font-size: 0.8rem; color: var(--muted); margin-top: 4px; display: flex; gap: 12px; flex-wrap: wrap; }
-  .lap-table { width: 100%; border-collapse: collapse; font-size: 0.78rem; margin-top: 10px; background: #0f172a; border-radius: 6px; overflow: hidden; }
-  .lap-table th, .lap-table td { padding: 6px 8px; text-align: right; border-bottom: 1px solid #1e293b; }
-  .lap-table th { background: #334155; color: var(--text); }
-  .lap-table th:first-child, .lap-table td:first-child { text-align: center; }
-  .hidden { display: none; }
-  .demo-badge { background: #f59e0b; color: #0f172a; font-size: 0.68rem; font-weight: bold; padding: 1px 6px; border-radius: 4px; margin-left: 4px; }
-  .status-banner { background: #334155; color: #f8fafc; font-size: 0.8rem; padding: 10px 12px; border-radius: 8px; margin-bottom: 12px; display: none; }
+}
+:root[data-theme="dark"]{
+  --bg:#10181e;--surface:#18232b;--ink:#e8eff3;--sub:#93a3ae;--line:#2a3944;
+  --accent:#4fd1c5;--accent-ink:#06201d;--bar:#2c5a58;--danger:#ff8a80;color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;line-height:1.6}
+main{max-width:520px;margin:0 auto;padding:20px 16px 40px}
+.num{font-variant-numeric:tabular-nums}
+.hero{padding:8px 4px 20px}
+.hero .month{color:var(--sub);font-size:.95rem;margin:0}
+.hero .big{font-size:4.6rem;font-weight:900;line-height:1.05;margin:2px 0 0;letter-spacing:-.02em}
+.hero .big small{font-size:1.4rem;font-weight:500;margin-left:6px;color:var(--sub);letter-spacing:0}
+.stats{display:flex;gap:24px;margin:6px 0 0;color:var(--sub);font-size:.95rem}
+.stats b{color:var(--ink);font-weight:700}
+.week{display:flex;align-items:flex-end;gap:6px;height:72px;margin:18px 0 0}
+.week div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%}
+.week i{display:block;width:100%;background:var(--bar);border-radius:4px 4px 0 0;min-height:2px}
+.week span{font-size:.7rem;color:var(--sub);margin-top:4px}
+.week .today i{background:var(--accent)}
+form{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{display:flex;flex-direction:column;font-size:.8rem;color:var(--sub);gap:4px}
+label.wide{grid-column:1/-1}
+input{font:inherit;font-size:1rem;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;width:100%;min-height:44px}
+input:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.time{display:flex;gap:8px;align-items:center}
+.time select{flex:1;min-width:0;width:auto;padding:10px 6px}
+label{min-width:0}
+input[type="date"]{min-width:0}
+button.add{grid-column:1/-1;font:inherit;font-weight:700;font-size:1rem;min-height:48px;border:0;border-radius:10px;background:var(--accent);color:var(--accent-ink);cursor:pointer}
+.err{grid-column:1/-1;color:var(--danger);font-size:.85rem;margin:0;min-height:1.2em}
+[hidden]{display:none !important}
+select{font:inherit;font-size:1rem;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;width:100%;min-height:44px}
+select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.race{margin-bottom:20px}
+form h2{grid-column:1/-1;margin:0}
+.rv{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px}
+.rv .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.rv .nm{font-weight:700;font-size:1.1rem;margin:0;word-break:break-word}
+.rv .left{font-weight:900;font-size:1.3rem;color:var(--accent);white-space:nowrap}
+.rv .meta{color:var(--sub);font-size:.85rem;margin:2px 0 0}
+.rv .row{display:flex;gap:12px;align-items:center;margin-top:12px;flex-wrap:wrap}
+.rv button{font:inherit;font-size:.9rem;min-height:40px;padding:0 14px;border-radius:8px;cursor:pointer}
+.rv .go{border:0;background:var(--accent);color:var(--accent-ink);font-weight:700}
+.rv .go:disabled{opacity:.6;cursor:default}
+.rv .clr{border:1px solid var(--line);background:none;color:var(--sub)}
+.rv .clr.confirm{color:var(--danger);border-color:var(--danger);font-weight:700}
+.comment{white-space:pre-wrap;font-size:.95rem;margin:14px 0 0;word-break:break-word}
+.note{color:var(--sub);font-size:.75rem;margin:8px 0 0}
+form .note{grid-column:1/-1;margin:0;min-height:1.1em}
+h2{font-size:1rem;margin:28px 4px 8px}
+ul{list-style:none;margin:0;padding:0}
+li{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:12px 4px;border-bottom:1px solid var(--line)}
+li .d{color:var(--sub);font-size:.85rem}
+li .k{font-weight:700;font-size:1.15rem;text-align:right}
+li .m{color:var(--sub);font-size:.85rem;text-align:right}
+li .memo{grid-column:1/-1;font-size:.9rem;word-break:break-word}
+li button{grid-column:1/-1;justify-self:end;font:inherit;font-size:.8rem;color:var(--sub);background:none;border:0;padding:6px 0;min-height:32px;cursor:pointer}
+li button.confirm{color:var(--danger);font-weight:700}
+.empty{color:var(--sub);padding:16px 4px;font-size:.95rem}
+.status{color:var(--sub);font-size:.75rem;margin:20px 4px 0}
+:root{--warm:#d9480f;--tint:#e3f3f1;--blue:#2b5fd9;--hero-a:#0a7a74;--hero-b:#064e57}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--warm:#ffa45c;--tint:#16393a;--blue:#8fb1ff;--hero-a:#0d6b66;--hero-b:#073a40}}
+:root[data-theme="dark"]{--warm:#ffa45c;--tint:#16393a;--blue:#8fb1ff;--hero-a:#0d6b66;--hero-b:#073a40}
+.hero{background:linear-gradient(135deg,var(--hero-a),var(--hero-b));color:#fff;border-radius:20px;padding:20px 18px 14px;margin-bottom:16px}
+.hero .month,.hero .big small,.hero .stats,.hero .week span{color:rgba(255,255,255,.95)}
+.hero .stats b{color:#fff}
+.hero .week i{background:rgba(255,255,255,.4)}
+.hero .week .today i{background:#ffd43b}
+.rv{border-top:5px solid var(--warm)}
+.rv .left{color:var(--warm)}
+#raceForm{border-top:5px solid var(--warm)}
+form h2{color:var(--accent)}
+#form{border-top:5px solid var(--accent)}
+button.add{background:linear-gradient(135deg,var(--hero-a),var(--hero-b));color:#fff}
+.mypage{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:10px 14px;margin:0 0 20px;border:1px solid var(--line);border-left:5px solid var(--blue);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.mypage b{color:var(--blue);white-space:nowrap}
+.mypage span{flex:1;min-width:0;color:var(--sub);font-size:.8rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mypage i{font-style:normal;color:var(--blue);transition:transform .2s}
+.mypage[aria-expanded="true"]{margin-bottom:10px}
+.mypage[aria-expanded="true"] i{transform:rotate(180deg)}
+#profileForm{margin-bottom:20px;border-top:5px solid var(--blue)}
+#profileForm h2{color:var(--blue)}
+main>h2{border-left:5px solid var(--warm);padding-left:10px}
+li .k{color:var(--accent)}
+li .m{color:var(--blue)}
+.term{font:inherit;background:none;border:0;border-bottom:2px dotted var(--accent);padding:0 0 1px;margin:0;color:var(--accent);font-weight:700;cursor:pointer;display:inline}
+.gloss{margin:10px 0 0;padding:10px 12px;border-left:4px solid var(--accent);background:var(--tint);border-radius:0 8px 8px 0;font-size:.85rem;line-height:1.6}
+.gloss b{display:block;color:var(--accent);margin-bottom:2px}
+input[type="date"]{-webkit-appearance:none;appearance:none;display:block;text-align:center;text-align-last:center}
+input[type="date"]::-webkit-date-and-time-value{text-align:center}
+.pb{grid-column:1/-1;display:grid;gap:8px}
+.pbrow{display:flex;align-items:center;gap:8px}
+.pbrow>span:first-child{width:5.2em;font-size:.85rem;color:var(--sub)}
+#raceCancel,#runCancel{grid-column:1/-1;font:inherit;min-height:44px;border:1px solid var(--line);border-radius:10px;background:none;color:var(--sub);cursor:pointer}
+.acts{grid-column:1/-1;display:flex;justify-content:flex-end;gap:16px}
+.cheer{margin:12px 0 0;padding:12px 14px;border-radius:12px;background:var(--tint);border-left:5px solid var(--warm);font-size:.95rem;font-weight:700}
+textarea{font:inherit;font-size:1rem;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;width:100%;min-width:0;resize:vertical}
+textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.ai{margin-top:14px;padding-top:14px;border-top:1px dashed var(--line);display:grid;gap:10px}
+.ai .time{align-items:stretch}
+.ai .time button{flex:0 0 auto;white-space:nowrap}
+main{display:flex;flex-direction:column}
+.hero{order:0}#mypageBtn{order:1}#profileForm{order:2}.race{order:3}#form{order:4}.cheer{order:5}main>h2{order:6}#list{order:7}.status{order:8}
+.mnav{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.mbtns{display:flex;gap:8px}
+.mbtns button{width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.18);color:#fff;display:grid;place-items:center;cursor:pointer;padding:0}
+.mbtns button:disabled{opacity:.35;cursor:default}
+.mbtns button:focus-visible{outline:3px solid #ffd43b;outline-offset:2px}
+.mbtns svg{width:22px;height:22px}
+.bk{grid-column:1/-1;display:grid;gap:8px}
+.bkbtn{font:inherit;min-height:44px;border:1px solid var(--blue);border-radius:10px;background:none;color:var(--blue);padding:0 14px;cursor:pointer;display:grid;place-items:center;text-align:center}
+.gm{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px;border:1px dashed var(--line);border-radius:12px}
+.gm .wide,.gm .note,.gm .gbtns,.gm .glink{grid-column:1/-1}
+.gbtns{display:grid;gap:8px}
+.glink{color:var(--blue);font-size:.85rem}
+main{padding-bottom:96px}
+.tabs{position:fixed;left:0;right:0;bottom:0;display:flex;gap:4px;background:var(--surface);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));z-index:20}
+.tabs button{flex:1;display:grid;justify-items:center;gap:2px;border:0;background:none;color:var(--sub);font:inherit;font-size:.72rem;min-height:52px;cursor:pointer;border-radius:10px;padding:4px 0}
+.tabs button svg{width:24px;height:24px}
+.tabs button[aria-current="page"]{color:var(--accent);font-weight:700;background:var(--tint)}
+.tabhide{display:none!important}
+#mypageBtn{display:none!important}
+.guide{order:1;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:16px}
+.guide h2{margin:0 0 6px;font-size:1rem;color:var(--ink)}
+.guide ol{list-style:none;margin:0;padding:0}
+.guide li{display:grid;grid-template-columns:28px 1fr auto;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:.92rem}
+.guide li:last-child{border-bottom:0}
+.gnum{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--line);color:var(--sub)}
+.gnum.ok{background:var(--accent);color:#fff}
+.gnum.cur{background:var(--warm);color:#fff}
+.guide li button.gbtn{grid-column:auto;justify-self:auto;min-height:40px;padding:0 14px;border:0;border-radius:10px;background:var(--accent);color:var(--accent-ink);font:inherit;font-size:.85rem;font-weight:700;cursor:pointer}
+.guide li button.gbtn.sub{background:none;border:1px solid var(--line);color:var(--blue);font-weight:500}
+.guide li.gdone{grid-template-columns:1fr;color:var(--sub)}
+.gcard{order:3;background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--accent);border-radius:14px;padding:16px;margin-bottom:16px;display:grid;gap:12px}
+.gcard h2{margin:0;font-size:1.05rem;color:var(--accent)}
+.gdesc{margin:0;font-size:.88rem;color:var(--sub)}
+.gbig{font:inherit;font-size:1.1rem;font-weight:700;min-height:56px;border:0;border-radius:12px;background:linear-gradient(135deg,var(--hero-a),var(--hero-b));color:#fff;cursor:pointer}
+.gsub{text-align:center;color:var(--blue);text-decoration:underline;font-size:.88rem;cursor:pointer;padding:8px 0;min-height:36px}
+.gcard .note{margin:0;min-height:1.1em}
+.grp{grid-column:1/-1;border:1px solid var(--line);border-radius:12px;padding:0 12px;background:var(--bg)}
+.grp>summary{min-height:48px;display:flex;align-items:center;font-weight:700;cursor:pointer;color:var(--blue)}
+.grpin{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:4px 0 14px}
+.grpin .wide,.grpin .note,.grpin .bk,.grpin .gm{grid-column:1/-1}
+.grpin .gm{border:0;padding:0}
+#toast{position:fixed;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom,0px));background:#1b2a33;color:#fff;border-radius:12px;padding:12px 14px;font-size:.9rem;z-index:30;display:none;box-shadow:0 4px 16px rgba(0,0,0,.35)}
+#toast.on{display:block}
+.gmsg{scroll-margin-bottom:110px}
+.brand{margin:0 0 4px;font-weight:700;letter-spacing:.08em;color:rgba(255,255,255,.92);font-size:.9rem}
+.cheer{white-space:pre-line}
+#cheerHome{order:0;margin:0 0 16px}
+.quick{order:0;display:flex;gap:8px;margin:0 0 16px}
+.quick button{flex:1;min-height:48px;border:1px solid var(--accent);border-radius:12px;background:var(--surface);color:var(--accent);font:inherit;font-weight:700;cursor:pointer}
+.quick button[hidden]{display:none}
+button.gsub{background:none;border:0;font:inherit;color:var(--blue);text-decoration:underline;font-size:.88rem;cursor:pointer;padding:8px 0;min-height:36px}
+.laps{grid-column:1/-1;background:var(--bg);border-radius:10px;padding:8px 12px;margin:4px 0}
+.lh{font-size:.78rem;color:var(--sub);margin-bottom:4px}
+.lr{font-size:.9rem;padding:3px 0;border-top:1px solid var(--line)}
+#devHelp{white-space:pre-line}
+:root[data-pal="blue"]{--accent:#1f5fd1;--accent-ink:#ffffff;--bar:#a9c4f2;--hero-a:#1b57c0;--hero-b:#0e3a8a;--tint:#e6eefc;--warm:#d9480f}
+:root[data-pal="sunset"]{--accent:#c2410c;--accent-ink:#ffffff;--bar:#f3b79a;--hero-a:#b83a0a;--hero-b:#7c2d12;--tint:#fdeee4;--warm:#0b7a75}
+@media (prefers-color-scheme:dark){
+:root[data-pal="blue"]:not([data-theme="light"]){--accent:#7fb0ff;--accent-ink:#07142b;--bar:#2a4a80;--hero-a:#1e4fa8;--hero-b:#0c2a5e;--tint:#14253f;--warm:#ffa45c}
+:root[data-pal="sunset"]:not([data-theme="light"]){--accent:#ffa06b;--accent-ink:#2b1306;--bar:#6a4630;--hero-a:#9a3a12;--hero-b:#5a1f08;--tint:#3a2216;--warm:#5fd1c8}
+}
 </style>
 </head>
 <body>
-<div class="container">
-  <header>
-    <div class="brand">
-      <img src="./icon.png" alt="App Icon" class="app-logo" onerror="this.style.display='none'">
-      <div>
-        <h1>Garmin AI Run Coach</h1>
-        <div class="sync-info" id="lastUpdated">初期化中...</div>
+<noscript><p style="padding:12px;background:#fff3cd;color:#000;margin:0">このページはJavaScriptが必要です。Safariなどのブラウザで、公開URLから開いてください。</p></noscript>
+<main>
+  <section class="hero" aria-live="polite">
+    <div class="mnav"><p class="month" id="monthLabel"></p><span class="mbtns"><button type="button" id="mPrev" aria-label="前の月"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" id="mNext" aria-label="次の月"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></span></div>
+    <p class="big num"><span id="monthKm">0.0</span><small>km</small></p>
+    <div class="stats num"><span><b id="monthCount">0</b> 回</span><span>平均ペース <b id="monthPace">–</b></span></div>
+    <div class="week num" id="week" aria-label="直近7日間の距離"></div>
+  </section>
+
+  <section class="guide" id="guide">
+    <h2>はじめに</h2>
+    <ol id="guideList"></ol>
+  </section>
+
+  <section class="race" aria-label="ターゲットレース">
+    <form id="raceForm" autocomplete="off">
+      <h2>ターゲットレースを登録</h2>
+      <label class="wide">レース名<input type="text" id="rName" maxlength="40" required></label>
+      <label>開催日<input type="date" id="rDate" required></label>
+      <label>種目<select id="rDist"><option value="5">5km</option><option value="10">10km</option><option value="21.0975" selected>ハーフマラソン</option><option value="42.195">フルマラソン</option></select></label>
+      <label class="wide">目標タイム（任意）<span class="time" id="rGoal"></span></label>
+      <p class="err" id="rErr" role="alert"></p>
+      <button class="add" type="submit" id="raceSave">レースを登録</button>
+      <button type="button" id="raceCancel" hidden>キャンセル</button>
+    </form>
+    <div class="rv" id="raceView" hidden>
+      <div class="top"><p class="nm" id="raceName"></p><span class="left num" id="raceLeft"></span></div>
+      <p class="meta num" id="raceMeta"></p>
+      <p class="comment" id="comment" aria-live="polite"></p>
+      <div class="gloss" id="gloss" hidden></div>
+      <p class="note" id="commentAt"></p>
+      <div class="ai" id="aiBox">
+        <p class="note" id="aiNow"></p>
+        <button type="button" class="go" id="aiAsk">練習メニュー</button>
+        <textarea id="aiPrompt" rows="5" readonly hidden></textarea>
+        <label class="wide">AIの回答を貼り付け<textarea id="aiReply" rows="4" placeholder="AIの回答をここに貼り付けます"></textarea></label>
+        <button type="button" class="go" id="aiShow">回答をコメントとして表示</button>
+        <p class="note" id="aiMsg" role="status"></p>
       </div>
+      <div class="row">
+        <button type="button" class="go" id="suggest">練習メニューを提案</button>
+        <button type="button" class="clr" id="raceEdit">修正</button>
+        <button type="button" class="clr" id="raceClear">登録を解除</button>
+      </div>
+      <p class="note">コメントはAIが記録をもとに作成した提案です。色付きの用語をタップすると、解説が表示されます。体調に合わせて調整し、痛みがあるときは休んでください。</p>
     </div>
-    <button type="button" class="btn btn-outline" onclick="handleSyncClick()">🔄 同期・更新</button>
-  </header>
+  </section>
 
-  <div id="statusBanner" class="status-banner"></div>
-
-  <!-- 博多弁コーチ講評 -->
-  <div class="card hakata-card">
-    <h2>🔥 博多弁コーチの最新ラン講評</h2>
-    <div class="hakata-msg" id="hakataComment">走行データを分析中ばい…</div>
-  </div>
-
-  <!-- ターゲットレース＆練習条件設定 -->
-  <div class="card">
-    <h2>🎯 ターゲットレース＆練習条件</h2>
-    <div class="grid-2" style="margin-bottom: 10px;">
-      <div>
-        <label>種目</label>
-        <select id="raceType">
-          <option value="5">5km</option>
-          <option value="10">10km</option>
-          <option value="21.0975">ハーフマラソン</option>
-          <option value="42.195" selected>フルマラソン</option>
-        </select>
+  <button type="button" class="mypage" id="mypageBtn" aria-expanded="false" aria-controls="profileForm"><b>マイページ</b><span id="mypageSum"></span><i aria-hidden="true">▾</i></button>
+  <form id="profileForm" autocomplete="off" hidden>
+    <h2>プロフィール（任意）</h2>
+    <label class="wide">使用デバイス<select id="pDev"></select></label>
+    <label class="wide">使うAI（コメント・練習提案）<select id="pAI"></select></label>
+    <label class="wide">直近のレース結果（種目）<select id="pRDist"></select></label>
+    <label class="wide">直近のレース結果（タイム）<span class="time" id="pRTime"></span></label>
+    <label>週に走れる日数<select id="pDays"></select></label>
+    <label>最大心拍数（bpm）<input type="number" id="pHr" inputmode="numeric" min="120" max="230" placeholder="例：185"></label>
+    <label>ふるさと<select id="pPref"></select></label>
+    <label>コメントの言葉<select id="pDialect"><option value="on">ふるさとの方言</option><option value="off">標準語</option></select></label>
+    <label>配色<select id="pPal"><option value="teal">1：ティール（標準）</option><option value="blue">2：ブルー</option><option value="sunset">3：サンセット（暖色）</option></select></label>
+    <label>練習強度の希望<select id="pInt"></select></label>
+    <label class="wide">リスク許容度<select id="pRisk"></select></label>
+    <p class="note">自己ベスト（任意）</p><div class="pb" id="pbBox"></div>
+    <label class="wide">現在の痛みや違和感<select id="pPain"></select></label>
+    <div class="gm">
+      <p class="note"><b>デバイス連携（Intervals.icu経由）</b>　通信先はIntervals.icuのみです。キーは、Intervals.icuへの認証にだけ使います。取り込んだ記録は、この端末の中に保存します。</p>
+      <p class="note" id="devHelp"></p>
+      <label class="wide">Intervals.icuのAPIキー<input type="password" id="gKey" autocomplete="off" placeholder="Intervals.icuで作成したキー"></label>
+      <label>キーの保存<select id="gSave"><option value="no">保存しない</option><option value="enc">暗号化して保存</option></select></label>
+      <label class="wide" id="gPassWrap" hidden>パスフレーズ（暗号化用。忘れると復元できません）<input type="password" id="gPass" autocomplete="off"></label>
+      <div class="gbtns">
+        <button type="button" class="bkbtn" id="gTest">接続テスト</button>
+        
+        
+        <button type="button" class="bkbtn" id="gRenew"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3M14 9l2 2"/></svg>キー更新</button>
       </div>
-      <div>
-        <label>レース開催日（タップでカレンダー）</label>
-        <input type="date" id="raceDate">
-      </div>
+      <a class="glink" href="https://intervals.icu/settings" target="_blank" rel="noopener noreferrer">Intervals.icuの設定ページを開く</a>
+      <p class="note" id="gDiag">プログラムの状態を確認中…（この表示が変わらない場合は、プログラムが動いていません）</p>
+      <p class="note gmsg" id="gMsg" role="status"></p>
     </div>
-
-    <div style="margin-bottom: 10px;">
-      <label>目標タイム（時間 / 分 / 秒 を選択）</label>
-      <div class="time-selects">
-        <select id="targetHour"></select>
-        <select id="targetMin"></select>
-        <select id="targetSec"></select>
-      </div>
+    <p class="note">バックアップ（記録・レース・プロフィール）</p>
+    <div class="bk">
+      <button type="button" class="bkbtn" id="bkOut">データを書き出す</button>
+      <label class="bkbtn" for="bkFile">ファイルから読み込む</label><input type="file" id="bkFile" accept=".json,application/json" hidden>
+      <textarea id="bkText" rows="4" placeholder="書き出したデータがここに表示されます。読み込むときは、ここに貼り付けて「貼り付けた内容を読み込む」を押します。"></textarea>
+      <button type="button" class="bkbtn" id="bkIn">貼り付けた内容を読み込む</button>
+      <p class="note" id="bkMsg" role="status"></p>
     </div>
+    <p class="note" id="pMsg" role="status"></p>
+    <button class="add" type="submit">プロフィールを保存</button>
+  </form>
 
-    <div class="grid-3" style="margin-bottom: 12px;">
-      <div>
-        <label>練習日数 / 週</label>
-        <select id="daysPerWeek">
-          <option value="2">週2日</option>
-          <option value="3">週3日</option>
-          <option value="4" selected>週4日</option>
-          <option value="5">週5日</option>
-          <option value="6">週6日</option>
-        </select>
-      </div>
-      <div>
-        <label>練習強度（5段階）</label>
-        <select id="intensityLevel">
-          <option value="1">Lv.1 やさしめ</option>
-          <option value="2">Lv.2 少し控えめ</option>
-          <option value="3" selected>Lv.3 標準バランス</option>
-          <option value="4">Lv.4 しっかり追い込み</option>
-          <option value="5">Lv.5 ハード（記録狙い）</option>
-        </select>
-      </div>
-      <div>
-        <label>使用するAI</label>
-        <select id="aiProvider">
-          <option value="Claude" selected>Claude</option>
-          <option value="Gemini">Gemini</option>
-          <option value="ChatGPT">ChatGPT</option>
-        </select>
-      </div>
-    </div>
+  <section class="gcard" id="gcard">
+    <h2 id="gcTitle">Garminの記録を取り込む</h2>
+    <p class="gdesc" id="gcDesc"></p>
+    <label class="wide" id="gPassUseRow" hidden>パスフレーズ<input type="password" id="gPassUse" autocomplete="off"></label>
+    <button type="button" class="gbig" id="gSync">Garminの記録を取り込む</button>
+    <button type="button" class="gsub" id="gRenew2">キー更新（キーの作り直し）</button>
+    <label class="gsub" for="gCsv">うまくいかない場合：CSVから取り込む</label><input type="file" id="gCsv" accept=".csv,text/csv" hidden>
+    <p class="note gmsg" id="gcMsg" role="status"></p>
+  </section>
 
-    <button type="button" class="btn" style="width:100%; justify-content:center;" onclick="saveGoalAndGenerate()">設定を保存して練習メニューを更新</button>
-  </div>
+  <form id="form" autocomplete="off">
+    <label class="wide">日付<input type="date" id="date" required></label>
+    <label class="wide">距離（km）<span class="time" id="km"></span></label>
+    <label class="wide">時間
+      <span class="time"><select id="hr" aria-label="時間"></select><select id="min" aria-label="分"></select>
+      <select id="sec" aria-label="秒"></select></span>
+    </label>
+    <label class="wide">平均心拍数（bpm・任意）<input type="number" id="avgHr" inputmode="numeric" min="40" max="230" placeholder="例：150"></label>
+    <label class="wide">メモ<input type="text" id="memo" maxlength="80" placeholder="コース、体調、天気など"></label>
+    <p class="err" id="err" role="alert"></p>
+    <button class="add" type="submit" id="runSave">記録を追加</button>
+    <button type="button" id="runCancel" hidden>キャンセル</button>
+  </form>
 
-  <!-- コンディション＆目安 -->
-  <div class="card">
-    <h2>📊 前週実績＆目標ペース・心拍目安</h2>
-    <div class="grid-3" style="margin-bottom: 12px;">
-      <div class="stat-box"><div class="stat-val" id="daysLeft">-</div><div class="stat-lbl">レースまで残り</div></div>
-      <div class="stat-box"><div class="stat-val" id="weeklyDist">-</div><div class="stat-lbl">前週の走行距離</div></div>
-      <div class="stat-box"><div class="stat-val" id="targetPace">-</div><div class="stat-lbl">目標レースペース</div></div>
-    </div>
-    <div id="trainingZones" style="background:#0f172a; padding:10px 12px; border-radius:8px;"></div>
-  </div>
-
-  <!-- 今週の提案メニュー -->
-  <div class="card">
-    <h2>🔥 今週の推奨トレーニングメニュー</h2>
-    <p id="coachComment" style="font-size: 0.84rem; color: #cbd5e1; margin-bottom: 12px; background:#0f172a; padding:10px; border-radius:8px;"></p>
-    <div id="workoutPlan"></div>
-    <button type="button" id="aiCopyBtn" class="btn btn-outline" style="width:100%; justify-content:center; margin-top:8px;" onclick="copyAIPrompt()">📋 全データ＆強度設定をコピーしてClaudeに相談</button>
-  </div>
-
-  <!-- 走行履歴 -->
-  <div class="card">
-    <h2>👟 Garmin 走行履歴（タップでラップ詳細）</h2>
-    <div id="activityList"></div>
-  </div>
-</div>
+  <p class="cheer" id="cheer" hidden></p>
+  <h2>これまでの記録</h2>
+  <ul id="list"></ul>
+  <p class="status" id="status"></p>
+</main>
 
 <script>
-let allActivities = [];
-let isDemoMode = false;
+const $ = s => document.querySelector(s);
+const KEY = "runlog3.runs";
+let runs = [];
+let remote = null;
+let pendingDelete = null;
+let race = null;
+let pendingRaceClear = false;
+let profile = {};
+let commentMsg = "";
+let editingRace = false;
+let wantCheer = false;
+let editingRun = null;
+let viewMonth = "";
 
-const INTENSITY_CONFIG = {
-  1: { name: "Lv.1 やさしめ", distScale: 0.75, paceOffset: 10, desc: "ケガ予防・疲労抜き最優先。ジョグ中心で無理なく継続する設定" },
-  2: { name: "Lv.2 少し控えめ", distScale: 0.85, paceOffset: 5, desc: "体調に配慮しつつ基礎スタミナを積み上げる控えめ設定" },
-  3: { name: "Lv.3 標準バランス", distScale: 1.00, paceOffset: 0, desc: "ポイント練習とジョグをバランス良く組み合わせる王道設定" },
-  4: { name: "Lv.4 しっかり追い込み", distScale: 1.15, paceOffset: -4, desc: "目標達成に向けて質・量ともに一段階引き上げる強化設定" },
-  5: { name: "Lv.5 ハード（記録狙い）", distScale: 1.30, paceOffset: -8, desc: "自己ベスト更新を狙い高強度インターバルとロング走を課す攻めの設定" }
-};
+function lsLoad(){ try { const v = JSON.parse(localStorage.getItem(KEY) || "[]"); return Array.isArray(v) ? v : []; } catch(e){ return []; } }
+function lsSave(){ try { localStorage.setItem(KEY, JSON.stringify(runs)); localStorage.setItem(RKEY, JSON.stringify(race)); localStorage.setItem("runlog3.profile", JSON.stringify(profile)); } catch(e){} }
+function setStatus(t){ $("#status").textContent = t; }
+async function persist(){
+  lsSave();
+  if (remote) { try { await remote.set({ runs, race: race || null, profile }); } catch(e){ setStatus("アカウントへの保存に失敗しました。この端末には保存されています。"); } }
+}
 
-const DEMO_ACTIVITIES = [
-  {
-    activityId: 9001,
-    activityName: "大濠公園 閾値走 10km (サンプル)",
-    startTimeLocal: new Date(Date.now() - 86400000 * 1).toISOString().slice(0,19).replace('T',' '),
-    distanceKm: 10.0,
-    durationSec: 2760,
-    avgPaceSecPerKm: 276,
-    avgHR: 162,
-    maxHR: 176,
-    aerobicTE: 3.8,
-    laps: [
-      { lapIndex: 1, distanceMeters: 2000, durationSec: 600, avgPaceSecPerKm: 300, avgHR: 145, avgCadence: 176 },
-      { lapIndex: 2, distanceMeters: 6000, durationSec: 1590, avgPaceSecPerKm: 265, avgHR: 169, avgCadence: 184 },
-      { lapIndex: 3, distanceMeters: 2000, durationSec: 570, avgPaceSecPerKm: 285, avgHR: 156, avgCadence: 178 }
-    ]
-  },
-  {
-    activityId: 9002,
-    activityName: "室見川 早朝イージージョグ (サンプル)",
-    startTimeLocal: new Date(Date.now() - 86400000 * 3).toISOString().slice(0,19).replace('T',' '),
-    distanceKm: 8.5,
-    durationSec: 2890,
-    avgPaceSecPerKm: 340,
-    avgHR: 138,
-    maxHR: 147,
-    aerobicTE: 2.6,
-    laps: [
-      { lapIndex: 1, distanceMeters: 5000, durationSec: 1725, avgPaceSecPerKm: 345, avgHR: 136, avgCadence: 172 },
-      { lapIndex: 2, distanceMeters: 3500, durationSec: 1165, avgPaceSecPerKm: 333, avgHR: 141, avgCadence: 174 }
-    ]
-  },
-  {
-    activityId: 9003,
-    activityName: "週末 ロング走 20km (サンプル)",
-    startTimeLocal: new Date(Date.now() - 86400000 * 5).toISOString().slice(0,19).replace('T',' '),
-    distanceKm: 20.0,
-    durationSec: 6200,
-    avgPaceSecPerKm: 310,
-    avgHR: 151,
-    maxHR: 168,
-    aerobicTE: 4.1,
-    laps: [
-      { lapIndex: 1, distanceMeters: 10000, durationSec: 3150, avgPaceSecPerKm: 315, avgHR: 146, avgCadence: 176 },
-      { lapIndex: 2, distanceMeters: 10000, durationSec: 3050, avgPaceSecPerKm: 305, avgHR: 156, avgCadence: 180 }
-    ]
+const pad = n => String(n).padStart(2, "0");
+function todayStr(){ const d = new Date(); return d.getFullYear() + "-" + pad(d.getMonth()+1) + "-" + pad(d.getDate()); }
+function fmtTime(s){ const h = Math.floor(s/3600), m = Math.floor(s%3600/60), x = s%60; return h ? h + ":" + pad(m) + ":" + pad(x) : m + ":" + pad(x); }
+function fmtPace(sec, km){
+  if (!km || !sec) return "–";
+  let p = sec / km, m = Math.floor(p/60), s = Math.round(p%60);
+  if (s === 60) { m++; s = 0; }
+  return m + ":" + pad(s) + "/km";
+}
+
+function render(){
+  const now = todayStr();
+  renderRace();
+  const ym = viewMonth || now.slice(0, 7); const isCur = ym === now.slice(0, 7);
+  $("#monthLabel").textContent = ym.slice(0,4) + "年" + Number(ym.slice(5,7)) + "月の走行距離";
+  const firstM = runs.length ? runs.reduce((a, r) => r.date < a ? r.date : a, "9999").slice(0, 7) : ym;
+  $("#mNext").disabled = isCur; $("#mPrev").disabled = ym <= firstM;
+  const mr = runs.filter(r => r.date.startsWith(ym));
+  const km = mr.reduce((a, r) => a + r.km, 0);
+  const sec = mr.reduce((a, r) => a + r.sec, 0);
+  $("#monthKm").textContent = km.toFixed(1);
+  $("#monthCount").textContent = mr.length;
+  $("#monthPace").textContent = fmtPace(sec, km);
+
+  const week = $("#week"); week.textContent = ""; week.style.gap = isCur ? "" : "2px";
+  const days = [];
+  if (!isCur) { const [yy, mm] = ym.split("-").map(Number); const nd = new Date(yy, mm, 0).getDate(); for (let i = 1; i <= nd; i++) days.push({ key: ym + "-" + pad(i), label: i }); } else for (let i = 6; i >= 0; i--) { const d = new Date(); d.setDate(d.getDate() - i); days.push({ key: d.getFullYear() + "-" + pad(d.getMonth()+1) + "-" + pad(d.getDate()), label: d.getDate() }); }
+  days.forEach(d => d.km = runs.filter(r => r.date === d.key).reduce((a, r) => a + r.km, 0));
+  const max = Math.max(5, ...days.map(d => d.km));
+  days.forEach(d => {
+    const col = document.createElement("div"); if (d.key === now) col.className = "today";
+    const bar = document.createElement("i"); bar.style.height = (d.km / max * 100) + "%"; bar.title = d.km.toFixed(1) + " km";
+    const lb = document.createElement("span"); lb.textContent = days.length > 8 && ![1, 5, 10, 15, 20, 25, days.length].includes(d.label) ? "" : d.label;
+    col.append(bar, lb); week.append(col);
+  });
+
+  const ul = $("#list"); ul.textContent = "";
+  if (!runs.length) { const p = document.createElement("li"); p.className = "empty"; p.textContent = "まだ記録がありません。上のフォームから最初のランを追加しましょう。"; ul.append(p); return; }
+  [...runs].sort((a, b) => b.date.localeCompare(a.date) || b.id - a.id).forEach(r => {
+    const li = document.createElement("li");
+    const d = document.createElement("span"); d.className = "d"; d.textContent = r.date.replace(/-/g, "/");
+    const k = document.createElement("span"); k.className = "k num"; k.textContent = r.km.toFixed(2) + " km";
+    const t = document.createElement("span"); t.className = "d num"; t.textContent = fmtTime(r.sec);
+    const m = document.createElement("span"); m.className = "m num"; m.textContent = fmtPace(r.sec, r.km) + (r.hr ? " ・ " + r.hr + "bpm" : "");
+    li.append(d, k, t, m);
+    if (r.memo) { const me = document.createElement("span"); me.className = "memo"; me.textContent = r.memo; li.append(me); }
+    const del = document.createElement("button"); del.type = "button";
+    const armed = pendingDelete === r.id;
+    del.textContent = armed ? "もう一度押すと削除" : "削除"; if (armed) del.className = "confirm";
+    del.onclick = () => {
+      if (pendingDelete === r.id) { runs = runs.filter(x => x.id !== r.id); pendingDelete = null; persist(); }
+      else { pendingDelete = r.id; setTimeout(() => { if (pendingDelete === r.id) { pendingDelete = null; render(); } }, 3000); }
+      render();
+    };
+    const edit = document.createElement("button"); edit.type = "button"; edit.textContent = "修正"; edit.onclick = () => startEditRun(r);
+    const acts = document.createElement("div"); acts.className = "acts"; const lapB = document.createElement("button"); lapB.type = "button"; lapB.textContent = openLaps.has(r.id) ? "ラップを閉じる" : "ラップ"; lapB.onclick = () => toggleLaps(r);
+    if (r.laps || (r.gid && String(r.gid).indexOf("icu:") === 0)) acts.append(lapB);
+    acts.append(edit, del);
+    if (openLaps.has(r.id) && r.laps) li.append(lapTable(r));
+    li.append(acts); ul.append(li);
+  });
+}
+
+const DIST = { "5": "5km", "10": "10km", "21.0975": "ハーフマラソン", "42.195": "フルマラソン" };
+const RKEY = "runlog3.race";
+function raceLoad(){ try { return JSON.parse(localStorage.getItem(RKEY) || "null"); } catch(e){ return null; } }
+function keyOf(d){ return d.getFullYear() + "-" + pad(d.getMonth()+1) + "-" + pad(d.getDate()); }
+function daysUntil(s){ const [y, m, d] = s.split("-").map(Number); const n = new Date(); n.setHours(0,0,0,0); return Math.round((new Date(y, m-1, d) - n) / 86400000); }
+function weekStats(){
+  const out = [];
+  for (let w = 0; w < 4; w++) {
+    const e = new Date(); e.setDate(e.getDate() - 7*w);
+    const s = new Date(e); s.setDate(s.getDate() - 6);
+    const a = keyOf(s), b = keyOf(e);
+    const rs = runs.filter(r => r.date >= a && r.date <= b);
+    out.push({ km: rs.reduce((x, r) => x + r.km, 0), sec: rs.reduce((x, r) => x + r.sec, 0), n: rs.length, longest: rs.reduce((x, r) => Math.max(x, r.km), 0) });
   }
-];
-
-function initTimeSelectors() {
-  const hSel = document.getElementById('targetHour');
-  const mSel = document.getElementById('targetMin');
-  const sSel = document.getElementById('targetSec');
-  for (let h = 0; h <= 7; h++) hSel.add(new Option(`${h}時間`, h));
-  for (let m = 0; m <= 59; m++) mSel.add(new Option(`${m.toString().padStart(2,'0')}分`, m));
-  for (let s = 0; s <= 59; s += 5) sSel.add(new Option(`${s.toString().padStart(2,'0')}秒`, s));
-  hSel.value = "3"; mSel.value = "30"; sSel.value = "0";
+  return out;
 }
-
-function formatPace(secPerKm) {
-  if (!secPerKm || secPerKm <= 0) return "-";
-  const m = Math.floor(secPerKm / 60);
-  const s = Math.round(secPerKm % 60);
-  return `${m}:${s.toString().padStart(2, '0')}/km`;
+function buildPrompt(){
+  const wk = weekStats().map((w, i) => (i === 0 ? "直近7日" : i + "週前の7日間") + ": " + w.km.toFixed(1) + "km / " + w.n + "回 / 最長" + w.longest.toFixed(1) + "km" + (w.km ? " / 平均ペース " + fmtPace(w.sec, w.km) : "")).join("\n");
+  return "あなたはランニングコーチです。次のデータだけを根拠に、ランナーへのコメントを日本語で書いてください。\n" +
+    "条件:\n- 全体で800字以内。プレーンテキストで、Markdown記法は使わない\n- 構成は、現状の評価（数値を引用する）、開催日までの週ごとのスケジュール感（基礎づくり・強化・調整などの時期の区切りと、各時期の週間走行距離の目安）、今週の練習メニュー（曜日ごとの例を3〜5行。各練習に、目標心拍数をbpmの範囲で、ペースを分:秒/kmの範囲で具体的に書く）、注意点を1つ\n- データから判断できないこと（怪我、体調、過去の実績）は推測せず、必要なら前提を明記する\n- 開催日までの日数に応じて、基礎づくり・強化・調整のどの時期かを示す\n- プロフィールの痛みが「あり」の場合は、強度の高い練習を提案せず、休養を優先し、専門家に相談するよう促す。「なし」または未入力の場合も、痛みが出たら休養するよう一言添える\n- プロフィールの未入力の項目は推測で補わず、使えるデータだけで前提を明記する\n- 心拍数とペースは、渡された「参考値」「直近の個別ラン」「プロフィール」の数値だけを根拠にし、根拠にした数値を示す。最大心拍数が未入力の場合は、心拍数は書かずペースのみ示す。直近のランに心拍とペースの両方がある場合は、その関係を踏まえる。換算タイムなどの推定値は、推定と明記して断定しない\n- 通算の記録（回数、合計距離、月別距離、週間最大）を毎回精査し、増減の傾向と、現在の走行量が開催日に向けて十分かを数値で述べる。自己ベストがあれば走力の根拠に使う\n- プロフィールの練習強度（5段階）とリスク許容度に合わせて、週間走行距離の増やし方、高強度練習（インターバルやテンポ走など）の回数、休養日の数を調整し、調整した点を一言で述べる。ただし痛みが「あり」の場合は、この設定より安全を優先する\n\n" +
+    "今日: " + todayStr() + "\nレース: " + race.name + "（" + (DIST[race.dist] || race.dist + "km") + "）\n開催日: " + race.date + "（あと" + daysUntil(race.date) + "日）\n目標タイム: " + (race.goal || "未設定") + "\n\n直近4週間の練習記録:\n" + wk + totalText() + recentText() + profileText() + refText() + cheerText();
 }
-
-function formatDuration(sec) {
-  if (!sec || sec <= 0) return "0:00";
-  const h = Math.floor(sec / 3600);
-  const m = Math.floor((sec % 3600) / 60);
-  const s = Math.round(sec % 60);
-  return h > 0 ? `${h}:${m.toString().padStart(2,'0')}:${s.toString().padStart(2,'0')}` : `${m}:${s.toString().padStart(2,'0')}`;
+function renderRace(){
+  const has = !!race;
+  $("#raceForm").hidden = has && !editingRace; $("#raceView").hidden = !has || editingRace; $("#raceCancel").hidden = !editingRace; $("#raceSave").textContent = editingRace ? "変更を保存" : "レースを登録";
+  if (!has) return;
+  const left = daysUntil(race.date);
+  $("#raceName").textContent = race.name;
+  $("#raceMeta").textContent = race.date.replace(/-/g, "/") + " ・ " + (DIST[race.dist] || race.dist + "km") + (race.goal ? " ・ 目標 " + race.goal : "");
+  $("#raceLeft").textContent = left > 0 ? "あと " + left + " 日" : left === 0 ? "本日開催" : "開催済み";
+  if (!$("#suggest").disabled) { if (commentMsg) $("#comment").textContent = commentMsg; else showComment(race.comment || ""); }
+  $("#commentAt").textContent = race.comment ? race.commentAt.replace(/-/g, "/") + " 時点の提案" : "";
+  $("#suggest").hidden = left < 0 || !builtin(); $("#aiBox").hidden = left < 0 || builtin(); $("#aiNow").textContent = "使うAI：" + aiName() + "。「練習メニュー」を押すと、質問文をコピーして" + aiName() + "を開きます（AIはマイページで変更できます）。";
+  $("#suggest").textContent = race.comment ? "提案を更新" : "練習メニューを提案";
+  const clr = $("#raceClear"); clr.textContent = pendingRaceClear ? "もう一度押すと解除" : "登録を解除"; clr.className = "clr" + (pendingRaceClear ? " confirm" : "");
 }
-
-function getTargetSeconds() {
-  const h = parseInt(document.getElementById('targetHour').value || "3", 10);
-  const m = parseInt(document.getElementById('targetMin').value || "30", 10);
-  const s = parseInt(document.getElementById('targetSec').value || "0", 10);
-  return h * 3600 + m * 60 + s;
-}
-
-function getTargetTimeString() {
-  const h = document.getElementById('targetHour').value;
-  const m = document.getElementById('targetMin').value.padStart(2, '0');
-  const s = document.getElementById('targetSec').value.padStart(2, '0');
-  return `${h}:${m}:${s}`;
-}
-
-function loadSettings() {
-  let saved = {};
-  try { saved = JSON.parse(localStorage.getItem('garminGoalV3') || '{}'); } catch (e) {}
-  if (saved.raceType) document.getElementById('raceType').value = saved.raceType;
-  if (saved.targetHour !== undefined) document.getElementById('targetHour').value = saved.targetHour;
-  if (saved.targetMin !== undefined) document.getElementById('targetMin').value = saved.targetMin;
-  if (saved.targetSec !== undefined) document.getElementById('targetSec').value = saved.targetSec;
-  if (saved.daysPerWeek) document.getElementById('daysPerWeek').value = saved.daysPerWeek;
-  if (saved.intensityLevel) document.getElementById('intensityLevel').value = saved.intensityLevel;
-  if (saved.aiProvider) document.getElementById('aiProvider').value = saved.aiProvider;
-
-  if (saved.raceDate) {
-    document.getElementById('raceDate').value = saved.raceDate;
-  } else {
-    const d = new Date();
-    d.setDate(d.getDate() + 56);
-    document.getElementById('raceDate').value = d.toISOString().split('T')[0];
-  }
-}
-
-function saveGoalAndGenerate() {
-  const goal = {
-    raceType: document.getElementById('raceType').value,
-    targetHour: document.getElementById('targetHour').value,
-    targetMin: document.getElementById('targetMin').value,
-    targetSec: document.getElementById('targetSec').value,
-    raceDate: document.getElementById('raceDate').value,
-    daysPerWeek: document.getElementById('daysPerWeek').value,
-    intensityLevel: document.getElementById('intensityLevel').value,
-    aiProvider: document.getElementById('aiProvider').value
-  };
-  try { localStorage.setItem('garminGoalV3', JSON.stringify(goal)); } catch (e) {}
-  generateCoaching();
-
-  const banner = document.getElementById('statusBanner');
-  banner.style.display = 'block';
-  banner.textContent = `✅ 設定を反映しました（${goal.daysPerWeek}日/週・${INTENSITY_CONFIG[goal.intensityLevel].name}・${goal.aiProvider}連携）`;
-  setTimeout(() => { banner.style.display = 'none'; }, 3500);
-}
-
-function handleSyncClick() {
-  const banner = document.getElementById('statusBanner');
-  banner.style.display = 'block';
-  if (location.protocol === 'file:' || isDemoMode) {
-    banner.innerHTML = `ℹ️ 現在は<strong>スマホ試用モード（サンプルデータ）</strong>で動作中です。GitHub Pagesへアップロードすると最新のGarminデータが自動反映されます。`;
-  } else {
-    banner.textContent = `🔄 最新データを再読み込みしました。手動同期はGitHubリポジトリの「Actions」タブから実行できます。`;
-    fetchLiveJson();
-  }
-  setTimeout(() => { banner.style.display = 'none'; }, 5000);
-}
-
-function generateHakataComment() {
-  const box = document.getElementById('hakataComment');
-  if (!allActivities.length) {
-    box.textContent = "まだ走行データが入っとらんばい！まずは1本走ってGarminば同期してみらんね、全力で応援するけん！";
-    return;
-  }
-
-  const latest = allActivities[0];
-  const dist = latest.distanceKm || 0;
-  const paceStr = formatPace(latest.avgPaceSecPerKm);
-  const paceSec = latest.avgPaceSecPerKm || 360;
-  const hr = latest.avgHR;
-  const te = latest.aerobicTE;
-  const dateStr = latest.startTimeLocal ? latest.startTimeLocal.slice(5, 10).replace('-', '/') : '直近';
-
-  let msg = `【${dateStr}：${latest.activityName}（${dist}km / ${paceStr}）】<br>`;
-
-  if (dist >= 20) {
-    msg += `うわっ、${dist}kmも走り切ったと！？ばりすごかやん！！これだけの距離ばしっかり踏めとるならスタミナはもう本物ばい！脚ばようケアして、自信ば持って次もいこうや！`;
-  } else if (paceSec <= 275 || (te && te >= 3.7)) {
-    msg += `平均ペース${paceStr}${te ? `・有酸素TE ${te}` : ''}って、なんばしよっとかと思うくらいキレキレやん！きつかろうばってん、この追い込みが本番の粘りに直結するばい。最高に仕上がっとるね！`;
-  } else if (hr && hr <= 145) {
-    msg += `平均心拍${hr}bpmで${dist}kmば余裕もってまとめとるね〜！心拍ば上げすぎずに土台ば作る練習が一番大事やけん、ばり賢い走り方ばしとるばい！この調子で積み上げていこう！`;
-  } else {
-    msg += `${dist}kmばしっかり走り切ってえらか〜！コツコツ継続しとるのが一番の強みやけんね。一歩一歩確実に目標タイムに近づいとるばい、次も楽しく走ろうや！`;
-  }
-
-  box.innerHTML = msg;
-}
-
-function generateCoaching() {
-  const distKm = parseFloat(document.getElementById('raceType').value);
-  const targetSec = getTargetSeconds();
-  const daysPerWeek = parseInt(document.getElementById('daysPerWeek').value, 10);
-  const intensityLv = parseInt(document.getElementById('intensityLevel').value, 10);
-  const lvCfg = INTENSITY_CONFIG[intensityLv] || INTENSITY_CONFIG[3];
-  const aiProvider = document.getElementById('aiProvider').value;
-
-  document.getElementById('aiCopyBtn').textContent = `📋 全データ＆強度設定をコピーして${aiProvider}に相談`;
-
-  const raceDate = new Date(document.getElementById('raceDate').value);
-  const today = new Date();
-  const daysLeft = Math.max(0, Math.ceil((raceDate - today) / (1000 * 60 * 60 * 24)));
-  const weeksLeft = Math.ceil(daysLeft / 7);
-
-  const detectedMaxHR = Math.max(175, ...allActivities.map(a => a.maxHR || 0));
-  const hrRange = (lowPct, highPct) => `${Math.round(detectedMaxHR * lowPct)}〜${Math.round(detectedMaxHR * highPct)} bpm`;
-
-  const racePace = targetSec / distKm;
-  const baseThreshold = distKm >= 40 ? racePace - 18 : (distKm >= 20 ? racePace - 5 : racePace + 10);
-  const thresholdPace = baseThreshold + lvCfg.paceOffset;
-  const intervalPace = thresholdPace - 22;
-  const easyPaceLow = racePace + 40;
-  const easyPaceHigh = racePace + 65;
-
-  const sevenDaysAgo = new Date();
-  sevenDaysAgo.setDate(today.getDate() - 7);
-  const recentActs = allActivities.filter(a => new Date(a.startTimeLocal) >= sevenDaysAgo);
-  const prevWeekDist = recentActs.reduce((sum, a) => sum + (a.distanceKm || 0), 0);
-  const prevWeekRuns = recentActs.length;
-  const prevLongestRun = recentActs.reduce((max, a) => Math.max(max, a.distanceKm || 0), 0);
-  const highLoadCount = recentActs.filter(a => (a.aerobicTE || 0) >= 3.5).length;
-
-  document.getElementById('daysLeft').textContent = `${daysLeft}日 (${weeksLeft}週)`;
-  document.getElementById('weeklyDist').textContent = `${prevWeekDist.toFixed(1)}km (${prevWeekRuns}回)`;
-  document.getElementById('targetPace').textContent = formatPace(racePace);
-
-  document.getElementById('trainingZones').innerHTML = `
-    <div class="zone-row"><span>🟢 <b>E（ジョグ・LSD）</b></span><span><span class="badge-pace">${formatPace(easyPaceLow)}〜${formatPace(easyPaceHigh)}</span> <span class="badge-hr">❤️ ${hrRange(0.65, 0.78)}</span></span></div>
-    <div class="zone-row"><span>🟡 <b>M（レース目標）</b></span><span><span class="badge-pace">${formatPace(racePace)}</span> <span class="badge-hr">❤️ ${hrRange(0.80, 0.87)}</span></span></div>
-    <div class="zone-row"><span>🟠 <b>T（閾値走・LT）</b></span><span><span class="badge-pace">${formatPace(thresholdPace)}</span> <span class="badge-hr">❤️ ${hrRange(0.88, 0.92)}</span></span></div>
-    <div class="zone-row"><span>🔴 <b>I（インターバル）</b></span><span><span class="badge-pace">${formatPace(intervalPace)}</span> <span class="badge-hr">❤️ ${hrRange(0.93, 0.98)}</span></span></div>
-  `;
-
-  const scaleDist = (km) => Math.max(3, Math.round(km * lvCfg.distScale));
-  const baseLong = prevLongestRun > 0 ? Math.min(distKm >= 40 ? 30 : 20, Math.max(10, Math.round(prevLongestRun * 1.1))) : (distKm >= 40 ? 20 : 12);
-  const recommendedLong = scaleDist(baseLong);
-  const intervalReps = intensityLv <= 2 ? 4 : (intensityLv === 3 ? 5 : (intensityLv === 4 ? 6 : 7));
-
-  let phase = "基礎構築期";
-  let comment = `【設定：${lvCfg.name} / 週${daysPerWeek}日】前週実績は ${prevWeekDist.toFixed(1)}km（最長 ${prevLongestRun.toFixed(1)}km・高強度 ${highLoadCount}回）。`;
-  let workouts = [];
-
-  if (weeksLeft <= 2) {
-    phase = "調整期（テーパリング）";
-    comment += `レース残り${daysLeft}日。疲労を完全に抜くため距離を絞り、キレだけを確認します。`;
-    workouts.push({
-      title: "1日目：レースペース刺激走",
-      pace: `${formatPace(racePace)}`,
-      hr: `${hrRange(0.80, 0.86)}`,
-      desc: `アップ15分 → 目標レースペースで ${scaleDist(4)}km → ダウン10分。余裕を持ってリズム確認。`
-    });
-    for (let d = 2; d <= daysPerWeek; d++) {
-      workouts.push({
-        title: `${d}日目：疲労抜きイージージョグ`,
-        pace: `${formatPace(easyPaceLow)}〜${formatPace(easyPaceHigh)}`,
-        hr: `${hrRange(0.62, 0.74)}`,
-        desc: `30〜40分の軽いジョグ＋ストレッチ。息が弾まないペースを厳守。`
-      });
-    }
-  } else if (weeksLeft <= 6) {
-    phase = "レース実践期";
-    comment += `本番ペースへの耐性とスタミナ仕上げの時期です。`;
-    workouts.push({
-      title: "1日目（ポイント①）：Mペース実践持続走",
-      pace: `${formatPace(racePace)}`,
-      hr: `${hrRange(0.80, 0.87)}`,
-      desc: `目標ペースで ${scaleDist(distKm >= 40 ? 16 : (distKm >= 20 ? 10 : 5))}km。後半の心拍上昇とラップ落ち込みを抑制。`
-    });
-    if (daysPerWeek >= 3 && intensityLv >= 2) {
-      workouts.push({
-        title: "2日目（ポイント②）：クルーズインターバル（閾値）",
-        pace: `${formatPace(thresholdPace)}`,
-        hr: `${hrRange(0.88, 0.92)}`,
-        desc: `2000m × ${intensityLv >= 4 ? 4 : 3}本（レスト90秒ジョグ）。乳酸処理能力を高めます。`
-      });
-    }
-    if (daysPerWeek >= 4) {
-      workouts.push({
-        title: `${workouts.length + 1}日目（週末ロング）：スタミナ持久走`,
-        pace: `${formatPace(easyPaceLow)}〜${formatPace(easyPaceHigh)}`,
-        hr: `${hrRange(0.68, 0.78)}`,
-        desc: `前週最長(${prevLongestRun}km)と強度設定を踏まえ ${recommendedLong}km のロング走。`
-      });
-    }
-    while (workouts.length < daysPerWeek) {
-      workouts.push({
-        title: `${workouts.length + 1}日目（つなぎ）：回復Eジョグ`,
-        pace: `${formatPace(easyPaceLow)}〜${formatPace(easyPaceHigh)}`,
-        hr: `${hrRange(0.65, 0.75)}`,
-        desc: `${scaleDist(8)}km（約45〜55分）の会話できるジョグで毛細血管を活性化。`
-      });
-    }
-  } else {
-    phase = "有酸素ベース＆スピード強化期";
-    comment += `VO2Max（最大酸素摂取量）と有酸素ベースを引き上げる時期です。`;
-    if (intensityLv === 1) {
-      workouts.push({
-        title: "1日目（ポイント①）：ビルドアップ走",
-        pace: `${formatPace(easyPaceLow)} → ${formatPace(thresholdPace)}`,
-        hr: `${hrRange(0.70, 0.88)}`,
-        desc: `${scaleDist(8)}kmを前半ゆっくり入り、ラスト2kmだけ閾値ペースまで自然に上げます。`
-      });
-    } else {
-      workouts.push({
-        title: "1日目（ポイント①）：VO2Maxインターバル",
-        pace: `${formatPace(intervalPace)}`,
-        hr: `${hrRange(0.93, 0.98)}`,
-        desc: `1000m × ${intervalReps}本（つなぎ400mジョグ）。心肺機能の最大値を引き上げます。`
-      });
-    }
-    if (daysPerWeek >= 3) {
-      workouts.push({
-        title: "2日目（ポイント②）：閾値走（テンポラン）",
-        pace: `${formatPace(thresholdPace)}`,
-        hr: `${hrRange(0.88, 0.92)}`,
-        desc: `${scaleDist(6)}km（約25〜30分）の一定ペース持続走。フォームとピッチを安定させます。`
-      });
-    }
-    if (daysPerWeek >= 4) {
-      workouts.push({
-        title: `${workouts.length + 1}日目（週末ロング）：LSD持久走`,
-        pace: `${formatPace(easyPaceLow)}〜${formatPace(easyPaceHigh)}`,
-        hr: `${hrRange(0.65, 0.76)}`,
-        desc: `前週実績を踏まえた ${recommendedLong}km のゆっくりロング走で脂質代謝を強化。`
-      });
-    }
-    while (workouts.length < daysPerWeek) {
-      workouts.push({
-        title: `${workouts.length + 1}日目（つなぎ）：有酸素Eジョグ`,
-        pace: `${formatPace(easyPaceLow)}〜${formatPace(easyPaceHigh)}`,
-        hr: `${hrRange(0.65, 0.75)}`,
-        desc: `${scaleDist(8)}kmのイージージョグ。心拍ゾーン2〜3をキープ。`
-      });
-    }
-  }
-
-  if (highLoadCount >= 3) {
-    comment += " ⚠️ 前週に高強度練習(TE3.5以上)が3回以上あるため、今週は設定ペースより10秒/kmほど落として疲労回復を優先してください。";
-  }
-
-  document.getElementById('coachComment').textContent = `【現在：${phase}】${comment}`;
-  document.getElementById('workoutPlan').innerHTML = workouts.map(w => `
-    <div class="menu-item">
-      <div class="menu-header">
-        <div class="menu-title">${w.title}</div>
-      </div>
-      <div class="badges">
-        <span class="badge-pace">⚡ 設定ペース: ${w.pace}</span>
-        <span class="badge-hr">❤️ 目標心拍: ${w.hr}</span>
-      </div>
-      <div class="menu-desc">${w.desc}</div>
-    </div>
-  `).join('');
-}
-
-function renderActivities() {
-  const listEl = document.getElementById('activityList');
-  listEl.innerHTML = allActivities.slice(0, 30).map((act, i) => {
-    const rows = (act.laps || []).map(l =>
-      `<tr><td>${l.lapIndex}</td><td>${(l.distanceMeters/1000).toFixed(2)}km</td><td>${formatDuration(l.durationSec)}</td><td>${formatPace(l.avgPaceSecPerKm)}</td><td>${l.avgHR || '-'}</td><td>${l.avgCadence ? Math.round(l.avgCadence) : '-'}</td></tr>`
-    ).join('');
-
-    const lapsHtml = rows
-      ? `<table class="lap-table"><thead><tr><th>Lap</th><th>距離</th><th>タイム</th><th>ペース</th><th>平均HR</th><th>ピッチ</th></tr></thead><tbody>${rows}</tbody></table>`
-      : `<div style="font-size:0.78rem; color:var(--muted); margin-top:6px;">ラップデータなし</div>`;
-
-    return `
-      <div class="act-item" onclick="document.getElementById('lap-${i}').classList.toggle('hidden')">
-        <div class="act-header">
-          <span>${act.startTimeLocal ? act.startTimeLocal.slice(0, 10) : ''} ${act.activityName}</span>
-          <span style="color:var(--accent);">${act.distanceKm} km</span>
-        </div>
-        <div class="act-meta">
-          <span>⏱ ${formatDuration(act.durationSec)}</span>
-          <span>⚡ ${formatPace(act.avgPaceSecPerKm)}</span>
-          <span>❤️ 平均${act.avgHR || '-'} / 最大${act.maxHR || '-'}</span>
-          ${act.aerobicTE ? `<span>📈 有酸素TE: ${act.aerobicTE}</span>` : ''}
-        </div>
-        <div id="lap-${i}" class="hidden">${lapsHtml}</div>
-      </div>
-    `;
-  }).join('');
-}
-
-function copyAIPrompt() {
-  const distKm = document.getElementById('raceType').value;
-  const targetTime = getTargetTimeString();
-  const raceDate = document.getElementById('raceDate').value;
-  const daysPerWeek = document.getElementById('daysPerWeek').value;
-  const intensityLv = parseInt(document.getElementById('intensityLevel').value, 10);
-  const lvCfg = INTENSITY_CONFIG[intensityLv] || INTENSITY_CONFIG[3];
-  const aiProvider = document.getElementById('aiProvider').value;
-  const recent10 = allActivities.slice(0, 10);
-
-  const text = `${aiProvider}への依頼：
-私はGarmin（Forerunner 965）を使用しているランナーです。
-以下のターゲットレース目標・希望練習日数・練習強度レベル、および直近の走行データ（ラップ・心拍・トレーニング効果含む）をもとに、今週〜来週の具体的な練習メニュー（各練習の設定ペース・目標心拍数・本数・休息時間）を提案してください。
-※講評やアドバイスは「博多弁強め」でポジティブにお願いします！
-
-【ターゲットレース・練習条件】
-・種目: ${distKm}km
-・目標タイム: ${targetTime}
-・開催日: ${raceDate}
-・週間の練習可能日数: 週${daysPerWeek}日
-・希望練習強度: ${lvCfg.name}（${lvCfg.desc}）
-
-【直近の走行データ(JSON)】
-${JSON.stringify(recent10, null, 2)}`;
-
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(text).then(() => {
-      alert(`${aiProvider}用の指示文と直近データ（強度：${lvCfg.name}・博多弁講評指定）をコピーしました！そのまま${aiProvider}に貼り付けてください。`);
-    }).catch(() => fallbackCopy(text, aiProvider));
-  } else {
-    fallbackCopy(text, aiProvider);
-  }
-}
-
-function fallbackCopy(text, aiProvider) {
-  const ta = document.createElement('textarea');
-  ta.value = text;
-  document.body.appendChild(ta);
-  ta.select();
-  document.execCommand('copy');
-  document.body.removeChild(ta);
-  alert(`${aiProvider}用の指示文とデータをコピーしました！`);
-}
-
-async function fetchLiveJson() {
-  const params = new URLSearchParams(window.location.search);
-  const customFile = params.get('user') ? `data/${params.get('user')}.json` : 'data/training_data.json';
+$("#raceForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const name = $("#rName").value.trim(), date = $("#rDate").value, goal = $("#rGoal").value.trim();
+  if (!name || !date) return $("#rErr").textContent = "レース名と開催日を入力してください。";
+  if (daysUntil(date) < 0) return $("#rErr").textContent = "開催日は今日以降の日付を入力してください。";
+  if (goal && !/^\d{1,2}:\d{2}(:\d{2})?$/.test(goal)) return $("#rErr").textContent = "目標タイムは 1:59:00 または 25:30 の形式で入力してください。";
+  $("#rErr").textContent = "";
+  const prev = editingRace ? race : null;
+  race = { name, date, dist: $("#rDist").value, goal };
+  if (prev && prev.comment) { race.comment = prev.comment; race.commentAt = prev.commentAt; }
+  const wasEdit = editingRace; editingRace = false;
+  setTimeout(() => { if (wasEdit && builtin()) $("#suggest").click(); }, 0);
+  persist(); render();
+});
+$("#raceClear").addEventListener("click", () => {
+  if (pendingRaceClear) { race = null; pendingRaceClear = false; persist(); }
+  else { pendingRaceClear = true; setTimeout(() => { if (pendingRaceClear) { pendingRaceClear = false; renderRace(); } }, 3000); }
+  render();
+});
+$("#suggest").addEventListener("click", async () => {
+  const btn = $("#suggest"), out = $("#comment");
+  commentMsg = ""; btn.disabled = true; out.textContent = "作成中…"; $("#gloss").hidden = true;
   try {
-    const res = await fetch(`./${customFile}?t=${Date.now()}`);
-    if (res.ok) {
-      const data = await res.json();
-      if (data.activities && data.activities.length > 0) {
-        allActivities = data.activities;
-        isDemoMode = false;
-        document.getElementById('lastUpdated').textContent = `最終同期: ${data.last_updated || '完了'} (${allActivities.length}件)`;
-        generateHakataComment();
-        generateCoaching();
-        renderActivities();
-        return;
-      }
-    }
-  } catch (e) {}
+    const sample = window.claude && claude.use ? await claude.use("sample") : null;
+    if (!sample) { commentMsg = out.textContent = "この環境ではコメント機能を利用できません。"; return; }
+    const res = await sample(buildPrompt(), { modelTier: "default", cache: false, onText: ({ text }) => { out.textContent = text; } });
+    let tx = res.text; const mm = tx.match(/^ひとこと：([^\n]*)\n+/); if (mm) { showCheer(mm[1]); tx = tx.slice(mm[0].length); }
+    race.comment = tx; race.commentAt = todayStr(); persist();
+  } catch (e) {
+    commentMsg = out.textContent = e && e.code === "not_granted" ? "許可されなかったため、コメントを作成できませんでした。" : "コメントを作成できませんでした。時間をおいて再度お試しください。";
+  } finally { btn.disabled = false; renderRace(); }
+});
+
+function opts(sel, from, to, fmt){ for (let i = from; i <= to; i++) { const o = document.createElement("option"); o.value = i; o.textContent = fmt(i); sel.append(o); } }
+function mkSel(label){ const s = document.createElement("select"); s.setAttribute("aria-label", label); return s; }
+function mkDate(box, y0, y1){
+  const y = mkSel("年"), m = mkSel("月"), d = mkSel("日");
+  opts(y, y0, y1, i => i + "年"); opts(m, 1, 12, i => i + "月"); opts(d, 1, 31, i => i + "日");
+  box.append(y, m, d);
+  const fit = () => { const n = new Date(+y.value, +m.value, 0).getDate(); [...d.options].forEach(o => o.disabled = +o.value > n); if (+d.value > n) d.value = n; };
+  y.addEventListener("change", fit); m.addEventListener("change", fit);
+  Object.defineProperty(box, "value", {
+    get: () => y.value + "-" + pad(m.value) + "-" + pad(d.value),
+    set: v => { const [a, b, c] = v.split("-").map(Number); y.value = a; m.value = b; d.value = c; fit(); }
+  });
 }
+function mkGoal(box){
+  const h = mkSel("時間"), m = mkSel("分"), s = mkSel("秒");
+  opts(h, 0, 9, i => i + "時間"); opts(m, 0, 59, i => i + "分"); opts(s, 0, 59, i => i + "秒");
+  box.append(h, m, s);
+  Object.defineProperty(box, "value", {
+    get: () => (+h.value || +m.value || +s.value) ? h.value + ":" + pad(m.value) + ":" + pad(s.value) : "",
+    set: () => { h.value = m.value = s.value = "0"; }
+  });
+}
+const YR = new Date().getFullYear();
+function mkKm(box){
+  const i = mkSel("距離（整数部）"), d = mkSel("距離（小数部）");
+  opts(i, 0, 99, n => pad(n)); opts(d, 0, 99, n => pad(n));
+  const dot = document.createElement("span"), unit = document.createElement("span"); dot.textContent = "."; unit.textContent = "km"; dot.style.cssText = unit.style.cssText = "color:var(--sub);align-self:center"; box.append(i, dot, d, unit);
+  Object.defineProperty(box, "value", { get: () => (+i.value + +d.value / 100).toFixed(2), set: v => { const n = Math.round((parseFloat(v) || 0) * 100); i.value = Math.floor(n / 100); d.value = n % 100; } });
+}
+mkKm($("#km"));
 
-function init() {
-  initTimeSelectors();
-  loadSettings();
-  allActivities = DEMO_ACTIVITIES;
-  isDemoMode = true;
-  document.getElementById('lastUpdated').innerHTML = `試用モード <span class="demo-badge">サンプル表示中</span>`;
-  generateHakataComment();
-  generateCoaching();
-  renderActivities();
+opts($("#hr"), 0, 9, i => i + "時間"); opts($("#min"), 0, 59, i => i + "分"); opts($("#sec"), 0, 59, i => i + "秒");
+mkTimeSel($("#rGoal"));
+$("#date").value = todayStr();
+$("#rDate").value = todayStr();
+$("#rGoal").value = "";
 
-  if (location.protocol !== 'file:') {
-    fetchLiveJson();
+function mkTimeSel(box){
+  const h = mkSel("時間"), m = mkSel("分"), s = mkSel("秒");
+  opts(h, 0, 9, i => i + "時間"); opts(m, 0, 59, i => i + "分"); opts(s, 0, 59, i => i + "秒");
+  box.append(h, m, s);
+  Object.defineProperty(box, "value", {
+    get: () => (+h.value || +m.value || +s.value) ? h.value + ":" + pad(m.value) + ":" + pad(s.value) : "",
+    set: v => { const p = String(v || "").split(":").map(Number); h.value = p[0] || 0; m.value = p[1] || 0; s.value = p[2] || 0; }
+  });
+}
+function addOpt(sel, v, t){ const o = document.createElement("option"); o.value = v; o.textContent = t; sel.append(o); }
+addOpt($("#pRDist"), "", "未入力"); Object.entries(DIST).forEach(([v, t]) => addOpt($("#pRDist"), v, t));
+mkTimeSel($("#pRTime"));
+const PBS = [["1.5", "1500m"], ["3", "3000m"], ["5", "5000m"], ["10", "10000m"], ["21.0975", "ハーフ"], ["42.195", "フル"]], pbEls = {};
+PBS.forEach(([k, t]) => { const row = document.createElement("div"); row.className = "pbrow"; const l = document.createElement("span"); l.textContent = t; const box = document.createElement("span"); box.className = "time"; row.append(l, box); $("#pbBox").append(row); mkTimeSel(box); pbEls[k] = box; });
+addOpt($("#pDays"), "", "未入力"); for (let i = 1; i <= 7; i++) addOpt($("#pDays"), i, i + "日");
+addOpt($("#pPain"), "", "未入力"); addOpt($("#pPain"), "no", "なし"); addOpt($("#pPain"), "yes", "あり");
+const PREFS = ["北海道", "青森県", "岩手県", "宮城県", "秋田県", "山形県", "福島県", "茨城県", "栃木県", "群馬県", "埼玉県", "千葉県", "東京都", "神奈川県", "新潟県", "富山県", "石川県", "福井県", "山梨県", "長野県", "岐阜県", "静岡県", "愛知県", "三重県", "滋賀県", "京都府", "大阪府", "兵庫県", "奈良県", "和歌山県", "鳥取県", "島根県", "岡山県", "広島県", "山口県", "徳島県", "香川県", "愛媛県", "高知県", "福岡県", "佐賀県", "長崎県", "熊本県", "大分県", "宮崎県", "鹿児島県", "沖縄県"];
+addOpt($("#pPref"), "", "未入力"); PREFS.forEach(p => addOpt($("#pPref"), p, p));
+addOpt($("#pInt"), "", "未入力"); [["1", "1：かなり軽め"], ["2", "2：軽め"], ["3", "3：標準"], ["4", "4：高め"], ["5", "5：かなり高め"]].forEach(([v, t]) => addOpt($("#pInt"), v, t));
+addOpt($("#pRisk"), "", "未入力"); [["low", "低：故障を避け、堅実に"], ["mid", "中：標準"], ["high", "高：攻めたメニューも可"]].forEach(([v, t]) => addOpt($("#pRisk"), v, t));
+function fillProfile(){ updateMypage(); PBS.forEach(([k]) => { pbEls[k].value = (profile.pb || {})[k] || ""; });
+  $("#pPref").value = profile.pref || ""; $("#pInt").value = profile.intensity || ""; $("#pRisk").value = profile.risk || ""; $("#pAI").value = profile.ai || (window.claude && claude.use ? "builtin" : "chatgpt"); $("#pDev").value = profile.dev || "garmin"; $("#pDialect").value = profile.dialect || "on"; $("#pPal").value = PALS.indexOf(profile.pal) >= 0 ? profile.pal : "teal"; applyPalette(profile.pal); applyDevice();
+  $("#pRDist").value = profile.rDist || ""; $("#pRTime").value = profile.rTime || "";
+  $("#pDays").value = profile.days || ""; $("#pHr").value = profile.hrmax || ""; $("#pPain").value = profile.pain || "";
+}
+const GLOSS = [
+  { k: "ペース走", r: "ペース走", d: "目標レースのペース前後で、一定の速さを保って走り続ける練習。レース当日のペース感覚を身につけるために使います。" },
+  { k: "テンポ走", r: "テンポ走|閾値走|LT走", d: "「ややきつい」と感じる、乳酸閾値付近のペースで、一定時間走り続ける練習です。" },
+  { k: "インターバル走", r: "インターバル(?:走|トレーニング)?", d: "速いペースの走りと、ゆっくり走る（または休む）区間を、交互に繰り返す練習。心肺機能やスピードを高める目的で行います。" },
+  { k: "リカバリー走", r: "リカバリー(?:走|ジョグ)", d: "疲労を抜くための、ごく軽い強度の走り。距離も短めにします。" },
+  { k: "イージーラン", r: "イージー(?:ラン|走)|ジョグ", d: "楽なペースで走る練習。疲労をためにくく、走行量を積み上げるために使います。" },
+  { k: "ロング走", r: "ロング走|LSD", d: "普段より長い距離や時間を、ゆっくりめのペースで走る練習。持久力と、長く走る脚づくりが目的です。" },
+  { k: "ビルドアップ走", r: "ビルドアップ(?:走)?", d: "走りながら、少しずつペースを上げていく練習です。" },
+  { k: "流し（ストライド）", r: "流し|ストライド", d: "100m前後を、フォームを意識して軽く加速して走る短い走りです。" },
+  { k: "テーパリング", r: "テーパリング|テーパー", d: "レース前に練習量を減らして、疲労を抜きながら調子を整えることです。" },
+  { k: "心拍ゾーン1", r: "(?:心拍)?ゾーン[ 　]?1|Z1(?![0-9])", d: "最大心拍数の50〜60%（Garmin標準の区分）。ウォーミングアップや回復向きの、ごく軽い強度です。" },
+  { k: "心拍ゾーン2", r: "(?:心拍)?ゾーン[ 　]?2|Z2(?![0-9])", d: "最大心拍数の60〜70%（Garmin標準の区分）。会話ができる程度の楽な強度が目安で、有酸素能力の土台づくりに使います。" },
+  { k: "心拍ゾーン3", r: "(?:心拍)?ゾーン[ 　]?3|Z3(?![0-9])", d: "最大心拍数の70〜80%（Garmin標準の区分）。ややペースを上げた、心地よくきつい程度の有酸素の強度です。" },
+  { k: "心拍ゾーン4", r: "(?:心拍)?ゾーン[ 　]?4|Z4(?![0-9])", d: "最大心拍数の80〜90%（Garmin標準の区分）。乳酸閾値付近の、きつい強度です。テンポ走などで使われます。" },
+  { k: "心拍ゾーン5", r: "(?:心拍)?ゾーン[ 　]?5|Z5(?![0-9])", d: "最大心拍数の90〜100%（Garmin標準の区分）。最大努力に近い強度で、短時間のインターバルなどで使われます。" },
+  { k: "最大心拍数", r: "最大心拍数|HRmax", d: "全力で運動したときに出る心拍数の上限。個人差が大きく、年齢からの推定式は目安にとどまります。" },
+  { k: "乳酸閾値", r: "乳酸閾値|閾値", d: "運動強度を上げていくとき、血中の乳酸が急に増え始める強度の目安です。" }
+];
+const GRE = new RegExp(GLOSS.map(g => "(" + g.r + ")").join("|"), "g");
+function showGloss(gi){
+  const gl = $("#gloss"), g = GLOSS[gi];
+  if (!gl.hidden && gl.dataset.k === g.k) { gl.hidden = true; return; }
+  gl.dataset.k = g.k; gl.textContent = "";
+  const t = document.createElement("b"); t.textContent = g.k;
+  gl.append(t, document.createTextNode(g.d)); gl.hidden = false;
+}
+function showComment(text){
+  const c = $("#comment"); c.textContent = ""; $("#gloss").hidden = true;
+  if (!text) return;
+  let last = 0, m; const seen = new Set(); GRE.lastIndex = 0;
+  while ((m = GRE.exec(text))) {
+    const gi = m.slice(1).findIndex(x => x !== undefined);
+    if (seen.has(gi)) continue;
+    seen.add(gi);
+    c.append(document.createTextNode(text.slice(last, m.index)));
+    const b = document.createElement("button"); b.type = "button"; b.className = "term"; b.textContent = m[0];
+    b.addEventListener("click", () => showGloss(gi)); c.append(b);
+    last = m.index + m[0].length;
   }
+  c.append(document.createTextNode(text.slice(last)));
 }
+function updateMypage(){
+  const L = [];
+  if (profile.ai) L.push(aiName());
+  if (profile.hrmax) L.push("最大心拍数 " + profile.hrmax);
+  if (profile.days) L.push("週" + profile.days + "日");
+  if (profile.rDist && profile.rTime) L.push((DIST[profile.rDist] || profile.rDist + "km") + " " + profile.rTime);
+  if (profile.pain === "yes") L.push("痛みあり");
+  $("#mypageSum").textContent = L.length ? L.join(" ・ ") : "未登録（タップして登録）";
+}
+function setMypage(open){ $("#profileForm").hidden = false; }
+$("#mypageBtn").addEventListener("click", () => setMypage($("#profileForm").hidden));
+$("#raceEdit").addEventListener("click", () => { editingRace = true; $("#rName").value = race.name; $("#rDate").value = race.date; $("#rDist").value = race.dist; $("#rGoal").value = race.goal || ""; render(); });
+$("#raceCancel").addEventListener("click", () => { editingRace = false; render(); });
+function showCheer(t){ const c = $("#cheer"); c.textContent = t || ""; c.hidden = !t; }
+async function cheerOnly(){
+  try {
+    const sample = window.claude && claude.use ? await claude.use("sample") : null;
+    if (!sample) return;
+    const res = await sample("あなたはランニングコーチです。ランナーが記録を追加しました。数値の裏付けがある範囲で、具体的で前向きな一言を、日本語60字以内、プレーンテキストで書いてください。裏付けのない称賛はしないでください。" + dialectNote() + latestText() + recentText(), { modelTier: "default", cache: false });
+    showCheer(res.text.trim());
+  } catch (e) { /* skip */ }
+}
+function cheerText(){ const w = wantCheer; wantCheer = false; return w ? "\n\n出力の先頭行は「ひとこと：」で始め、今回追加された最新の記録を踏まえた、具体的で前向きな一言を60字以内で書く。数値の裏付けがない称賛はしない。" + dialectNote() + "2行目以降に練習提案を書く。" : ""; }
+function totalText(){
+  const left = daysUntil(race.date);
+  let s = "\n\n開催日まで: あと" + left + "日（約" + Math.ceil(left / 7) + "週間）";
+  if (!runs.length) return s;
+  const sorted = [...runs].sort((a, b) => a.date.localeCompare(b.date));
+  const km = runs.reduce((a, r) => a + r.km, 0), best = runs.reduce((a, r) => Math.max(a, r.km), 0);
+  const mon = {}, wkm = {};
+  runs.forEach(r => { const k = r.date.slice(0, 7); mon[k] = (mon[k] || 0) + r.km; const [y, m, dd] = r.date.split("-").map(Number); const d = new Date(y, m - 1, dd); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); const wk = keyOf(d); wkm[wk] = (wkm[wk] || 0) + r.km; });
+  const ms = Object.keys(mon).sort().slice(-6).map(k => k + ": " + mon[k].toFixed(1) + "km").join(" / ");
+  return s + "\n\n通算の記録: " + sorted[0].date + "〜" + sorted[sorted.length - 1].date + "、" + runs.length + "回、合計" + km.toFixed(1) + "km、最長" + best.toFixed(2) + "km、週間最大" + Math.max(...Object.values(wkm)).toFixed(1) + "km\n月別距離（直近6か月）: " + ms;
+}
+function syncRunForm(){ $("#runSave").textContent = editingRun ? "変更を保存" : "記録を追加"; $("#runCancel").hidden = !editingRun; }
+function startEditRun(r){
+  editingRun = r.id; pendingDelete = null;
+  $("#date").value = r.date; $("#km").value = r.km;
+  $("#hr").value = Math.floor(r.sec / 3600); $("#min").value = Math.floor(r.sec % 3600 / 60); $("#sec").value = r.sec % 60;
+  $("#avgHr").value = r.hr || ""; $("#memo").value = r.memo || "";
+  syncRunForm(); if ($("#form").scrollIntoView) $("#form").scrollIntoView({ behavior: "smooth", block: "center" });
+}
+$("#runCancel").addEventListener("click", () => {
+  editingRun = null;
+  ["km", "memo", "avgHr"].forEach(id => $("#" + id).value = "");
+  ["hr", "min", "sec"].forEach(id => $("#" + id).value = "0");
+  $("#date").value = todayStr(); syncRunForm();
+});
+function dialectNote(){ return profile.pref ? "ランナーのふるさとは" + profile.pref + "。その地域の方言を、文末や語句に必ず1〜2か所入れ、ウィットのある前向きな一言にする（共通語だけの文は不可）。方言はその地域で広く知られた言い回しに限り、地域のステレオタイプや揶揄はしない。" : ""; }
+function latestText(){ const r = runs[runs.length - 1]; return r ? "\n\n今回追加された記録: " + r.date + " " + r.km.toFixed(2) + "km " + fmtTime(r.sec) + " " + fmtPace(r.sec, r.km) + (r.hr ? " 平均心拍" + r.hr + "bpm" : "") : ""; }
+const AIS = [["chatgpt", "ChatGPT", "https://chatgpt.com/"], ["gemini", "Gemini", "https://gemini.google.com/app"], ["claude", "Claude", "https://claude.ai/new"], ["perplexity", "Perplexity", "https://www.perplexity.ai/"], ["copilot", "Copilot", "https://copilot.microsoft.com/"], ["grok", "Grok", "https://grok.com/"], ["other", "その他（コピーのみ）", ""]];
+const AI_OPTS = [["builtin", "Claude（アプリ内蔵・Claude上のみ）"], ["chatgpt", "ChatGPT"], ["gemini", "Gemini"]];
+AI_OPTS.forEach(([v, t]) => addOpt($("#pAI"), v, t));
+const DEVS = [["garmin", "Garmin（初回だけ設定・以後ワンタップ）"], ["huawei", "Huawei（初回の設定が多め）"], ["other", "その他・手入力のみ（設定なし）"]];
+DEVS.forEach(([v, t]) => addOpt($("#pDev"), v, t));
+const PALS = ["teal", "blue", "sunset"];
+function applyPalette(p){ document.documentElement.dataset.pal = PALS.indexOf(p) >= 0 ? p : "teal"; }
+$("#pPal").addEventListener("change", () => applyPalette($("#pPal").value));
+if (!(window.claude && claude.use)) $("#pAI").querySelector('option[value="builtin"]').disabled = true;
 
-init();
+
+$("#aiAsk").addEventListener("click", async () => {
+  if (!race) return;
+  wantCheer = true;
+  const p = buildMenuPrompt(), ai = AIS.find(a => a[0] === profile.ai) || AIS[0], box = $("#aiPrompt"), msg = $("#aiMsg");
+  box.value = p;
+  if (ai[2]) window.open(ai[2], "_blank", "noopener");
+  let ok = false;
+  try { await navigator.clipboard.writeText(p); ok = true; } catch (e) {}
+  box.hidden = ok;
+  if (!ok) { box.focus(); box.select(); }
+  msg.textContent = ok ? "質問文をコピーしました。" + (ai[2] ? ai[1] + "の画面に貼り付けて送信し、" : "") + "返ってきた回答を、このページの「回答を貼り付け」欄に貼ってください。" : "自動コピーできませんでした。上の枠の文章をコピーして、" + ai[1] + "に貼り付けてください。";
+});
+$("#aiShow").addEventListener("click", () => {
+  let t = $("#aiReply").value.trim();
+  if (!t || !race) { $("#aiMsg").textContent = "回答を貼り付けてから押してください。"; return; }
+  t = t.replace(/\*\*/g, "").replace(/^#{1,6}\s*/gm, "");
+  const m = t.match(/^[\s「【]*ひとこと[：:][」】]?\s*([^\n]*)\n+/);
+  if (m) { showCheer(m[1].trim()); t = t.slice(m[0].length); }
+  race.comment = t; race.commentAt = todayStr(); commentMsg = ""; persist(); renderRace();
+  $("#aiReply").value = ""; $("#aiMsg").textContent = "コメントに反映しました。";
+});
+function builtin(){ return !!(window.claude && claude.use) && (profile.ai || "builtin") === "builtin"; }
+function aiName(){ const a = AI_OPTS.find(o => o[0] === (profile.ai || (window.claude && claude.use ? "builtin" : "chatgpt"))); return a ? a[1].replace(/（.*）/, "") : ""; }
+function buildMenuPrompt(){
+  const p = buildPrompt(), i = p.indexOf("\n\n今日: "), n = new Date(), wd = "日月火水木金土"[n.getDay()];
+  const head = "あなたはランニングコーチです。次のデータだけを根拠に、今日から7日間の練習メニューを日本語で作成してください。\n今日は" + (n.getMonth() + 1) + "月" + n.getDate() + "日（" + wd + "）です。\n条件:\n" +
+    "- プレーンテキストで書き、Markdown記法（表、見出し、太字）は使わない\n" +
+    "- 7日分を「12/2（水）」の形式で1日1ブロックにし、各日に「練習内容、距離(km)、ペース(分:秒/kmの範囲)、目標心拍数(bpmの範囲)、目的」を書く。休養日は「休養」とし、理由を一言添える\n" +
+    "- 最後に、1週間の合計距離と、今週の狙い、注意点を、あわせて3行以内で書く\n" +
+    "- 通算の記録と直近4週間の傾向を踏まえ、開催日までの残り日数に見合った量にする。直近の走行量から急に増やさない\n" +
+    "- プロフィールの練習強度（5段階）とリスク許容度に合わせて、量と強度を調整し、調整した点を一言で述べる\n" +
+    "- 痛みが「あり」の場合は、強度の高い練習を入れず、休養を優先し、専門家に相談するよう促す\n" +
+    "- 心拍数とペースは、データ中の「参考値」「直近の個別ラン」「プロフィール」の数値だけを根拠にする。最大心拍数が未入力なら心拍数は書かず、ペースのみ示す。推定値は推定と明記し、断定しない\n" +
+    "- データにない情報（怪我の履歴、体調など）は推測せず、前提を明記する";
+  return head + (i >= 0 ? p.slice(i) : "\n\n" + p);
+}
+function shiftMonth(delta){
+  const cur = todayStr().slice(0, 7), base = viewMonth || cur, [y, m] = base.split("-").map(Number), d = new Date(y, m - 1 + delta, 1);
+  let nv = d.getFullYear() + "-" + pad(d.getMonth() + 1);
+  if (nv > cur) nv = cur;
+  viewMonth = nv === cur ? "" : nv; render();
+}
+$("#mPrev").addEventListener("click", () => shiftMonth(-1));
+$("#mNext").addEventListener("click", () => shiftMonth(1));
+function backupData(){ return JSON.stringify({ app: "runlog", version: 1, exportedAt: new Date().toISOString(), runs, race, profile }, null, 1); }
+$("#bkOut").addEventListener("click", async () => {
+  const t = backupData(); let note = "";
+  $("#bkText").value = t;
+  try { await navigator.clipboard.writeText(t); note += "内容をコピーしました。"; } catch (e) {}
+  try { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([t], { type: "application/json" })); a.download = "running-log-backup-" + todayStr().replace(/-/g, "") + ".json"; document.body.append(a); a.click(); a.remove(); } catch (e) {}
+  $("#bkMsg").textContent = note + "ファイルの保存が始まらない場合は、枠の内容を、メモアプリなどに貼り付けて保管してください。";
+});
+function importData(text){
+  let d; try { d = JSON.parse(text); } catch (e) { return "読み込めませんでした。内容が正しいか確認してください。"; }
+  if (!d || d.app !== "runlog" || !Array.isArray(d.runs)) return "このアプリのバックアップではありません。";
+  if (!d.runs.every(r => r && typeof r.date === "string" && Number(r.km) > 0 && Number(r.sec) > 0)) return "記録の形式が正しくありません。";
+  runs = d.runs.map(r => ({ id: r.id || Date.now() + Math.random(), date: r.date, km: Number(r.km), sec: Number(r.sec), hr: r.hr || null, memo: String(r.memo || ""), src: r.src || null, gid: r.gid != null ? r.gid : null, laps: Array.isArray(r.laps) ? r.laps : undefined }));
+  race = d.race && d.race.name && d.race.date ? d.race : null;
+  profile = d.profile && typeof d.profile === "object" ? d.profile : {};
+  persist(); fillProfile(); render();
+  return "読み込みました（記録" + runs.length + "件）。以前のデータは置き換えられました。";
+}
+let bkArmed = null;
+function askImport(text){
+  const msg = $("#bkMsg");
+  if (!text.trim()) { msg.textContent = "読み込む内容がありません。"; return; }
+  if (bkArmed !== text) { bkArmed = text; msg.textContent = "現在のデータは置き換えられます。よければ、「貼り付けた内容を読み込む」をもう一度押してください。"; setTimeout(() => { bkArmed = null; }, 10000); return; }
+  bkArmed = null; msg.textContent = importData(text);
+}
+$("#bkIn").addEventListener("click", () => askImport($("#bkText").value));
+$("#bkFile").addEventListener("change", async e => { const f = e.target.files[0]; if (!f) return; const t = await f.text(); $("#bkText").value = t; e.target.value = ""; askImport(t); });
+let toastT;
+function toast(t){ let el = document.getElementById("toast"); if (!el) { el = document.createElement("div"); el.id = "toast"; el.setAttribute("role", "status"); el.onclick = () => el.classList.remove("on"); document.body.append(el); } el.textContent = t + "（タップで閉じる）"; el.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove("on"), 12000); }
+const gOut = { set textContent(v){ const all = [...document.querySelectorAll(".gmsg")]; all.forEach(e => { e.textContent = v; }); if (v) toast(v); const vis = all.find(e => e.offsetParent !== null); if (vis && vis.scrollIntoView) vis.scrollIntoView({ block: "center" }); } };
+const IBASE = "https://intervals.icu/api/v1";
+const GK = "runlog3.gkey", GM = "runlog3.gmeta";
+let gKeyMem = "";
+function b64(u8){ let t = ""; u8.forEach(c => t += String.fromCharCode(c)); return btoa(t); }
+function unb64(t){ return Uint8Array.from(atob(t), c => c.charCodeAt(0)); }
+async function deriveK(pass, salt, usage){ const km = await crypto.subtle.importKey("raw", new TextEncoder().encode(pass), "PBKDF2", false, ["deriveKey"]); return crypto.subtle.deriveKey({ name: "PBKDF2", salt, iterations: 250000, hash: "SHA-256" }, km, { name: "AES-GCM", length: 256 }, false, [usage]); }
+async function encKey(pass, key){ const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12)); const k = await deriveK(pass, salt, "encrypt"); const ct = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv }, k, new TextEncoder().encode(key))); return JSON.stringify({ s: b64(salt), i: b64(iv), c: b64(ct) }); }
+async function decKey(pass, blob){ const o = JSON.parse(blob); const k = await deriveK(pass, unb64(o.s), "decrypt"); return new TextDecoder().decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv: unb64(o.i) }, k, unb64(o.c))); }
+function gmeta(){ try { return JSON.parse(localStorage.getItem(GM) || "null"); } catch (e) { return null; } }
+function gStatus(){ return localStorage.getItem(GK) ? (gKeyMem ? "暗号化して保存しました。この画面を開いている間は、そのまま取り込めます。次回からは、パスフレーズを入力します。" : "暗号化したキーが保存されています。パスフレーズを入力して、取り込んでください。") : ""; }
+function syncPass(){ $("#gPassWrap").hidden = !($("#gSave").value === "enc" || localStorage.getItem(GK)); $("#gPassUseRow").hidden = !(localStorage.getItem(GK) && !gKeyMem); }
+async function getKey(){
+  const typed = $("#gKey").value.trim();
+  if (typed) return { key: typed, fresh: true };
+  if (gKeyMem) return { key: gKeyMem, fresh: false };
+  const blob = localStorage.getItem(GK);
+  if (blob) { const p = $("#gPass").value || $("#gPassUse").value; if (!p) throw new Error("PASS"); try { return { key: await decKey(p, blob), fresh: false }; } catch (e) { throw new Error("BADPASS"); } }
+  throw new Error("NOKEY");
+}
+async function afterOk(k){
+  if (!k.fresh) return "";
+  gKeyMem = k.key; $("#gKey").value = ""; renderGuide();
+  try { localStorage.setItem(GM, JSON.stringify({ savedAt: Date.now(), days: 0 })); } catch (e) {}
+  if ($("#gSave").value === "enc") {
+    const p = $("#gPass").value;
+    if (!p) return "パスフレーズが空のため、キーは保存しませんでした。";
+    try { localStorage.setItem(GK, await encKey(p, k.key)); } catch (e) { return "キーを保存できませんでした。"; }
+  } else { try { localStorage.removeItem(GK); } catch (e) {} }
+  return "";
+}
+function iAuth(key){ return "Basic " + btoa("API_KEY:" + key); }
+async function iActs(key, days){
+  const n = new Date(), o = new Date(); o.setDate(o.getDate() - days);
+  const r = await fetch(IBASE + "/athlete/0/activities?oldest=" + keyOf(o) + "&newest=" + keyOf(n), { headers: { Authorization: iAuth(key) } });
+  if (!r.ok) { const e = new Error("HTTP " + r.status); e.status = r.status; throw e; }
+  const j = await r.json();
+  if (!Array.isArray(j)) throw new Error("SHAPE");
+  return j;
+}
+function iMap(a){
+  const d = String(a.start_date_local || a.start_date || "");
+  const hr = Number(a.average_heartrate ?? a.icu_average_hr ?? a.average_hr);
+  return { gid: a.id != null ? "icu:" + a.id : null, date: d.slice(0, 10), type: String(a.type || ""), km: Number(a.distance) / 1000, sec: Math.round(Number(a.moving_time ?? a.elapsed_time)), hr: hr > 0 ? Math.round(hr) : null, name: a.name || "", src: "intervals" };
+}
+function addImported(items){
+  let add = 0, dup = 0;
+  items.forEach(x => {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(x.date) || !(x.km > 0) || !(x.sec > 0)) return;
+    const same = runs.some(r => (x.gid != null && r.gid === x.gid) || (r.date === x.date && Math.abs(r.km - x.km) < 0.05 && Math.abs(r.sec - x.sec) <= 5));
+    if (same) { dup++; return; }
+    runs.push({ id: Date.now() + add + Math.random(), date: x.date, km: Math.round(x.km * 100) / 100, sec: x.sec, hr: x.hr, memo: x.name || "", src: x.src || "intervals", gid: x.gid != null ? x.gid : null });
+    add++;
+  });
+  if (add) { persist(); render(); }
+  return { add, dup };
+}
+function gErr(e){
+  const m = e && e.message || "";
+  if (m === "NOKEY") return "キーを貼り付けてください。";
+  if (m === "PASS") return "パスフレーズを入力してください。";
+  if (m === "BADPASS") return "パスフレーズが違います。";
+  if (m === "SHAPE") return "予期しない応答でした。キーが正しいか、確認してください。";
+  if (e && (e.status === 401 || e.status === 403)) return "キーが違うか、無効です。Intervals.icuの設定ページで、キーを確認してください。（コード " + e.status + "）";
+  if (e && e.status) return "Intervals.icuからエラーが返りました（コード " + e.status + "）。";
+  return "Intervals.icuに接続できませんでした。ブラウザからの接続が許可されていない可能性があります。その場合は、CSVの取り込みをお使いください。（詳細：" + (e && e.name) + " / " + m + "）";
+}
+$("#gTest").addEventListener("click", () => toast("接続テストを開始しました…"));
+$("#gTest").addEventListener("click", async () => {
+  const msg = gOut; msg.textContent = "接続中…";
+  try { const k = await getKey(); await iActs(k.key, 7); const note = await afterOk(k); msg.textContent = "接続できました。" + note + gStatus(); syncPass(); profile.icuOk = true; persist(); applyDevice(); }
+  catch (e) { msg.textContent = gErr(e); }
+});
+$("#gSync").addEventListener("click", async () => {
+  if (!gReady() && !$("#gKey").value.trim()) { setTab("settings"); gOut.textContent = "最初の1回だけ、Intervals.icuのキーを登録します。キーを貼り付けて、「接続テスト」を押してください。"; $("#gKey").focus(); return; }
+  const msg = gOut; msg.textContent = "取り込み中…";
+  try {
+    const k = await getKey(), list = await iActs(k.key, 60), note = await afterOk(k);
+    const runsOnly = list.map(iMap).filter(x => /run/i.test(x.type) && x.km > 0);
+    const r = addImported(runsOnly); profile.icuOk = true; persist(); applyDevice();
+    msg.textContent = (list.length === 0 ? "接続はできましたが、直近60日の記録が0件でした。Intervals.icuで、ウォッチとの連携を確認してください。" : "") + "直近60日の取得 " + list.length + "件のうち、ランニング " + runsOnly.length + "件。追加 " + r.add + "件、重複スキップ " + r.dup + "件。" + note; syncPass();
+  } catch (e) { msg.textContent = gErr(e); }
+});
+$("#gRenew").addEventListener("click", () => {
+  try { localStorage.removeItem(GK); localStorage.removeItem(GM); } catch (e) {}
+  gKeyMem = ""; $("#gKey").value = ""; $("#gPass").value = ""; syncPass(); renderGuide();
+  gOut.textContent = "古いキーを削除しました。下のリンクで新しいキーを作成し、貼り付けて、「接続テスト」を押してください。";
+  $("#gKey").focus();
+});
+$("#gSave").addEventListener("change", syncPass);
+function parseCSV(t){
+  const rows = []; let row = [], cur = "", q = false;
+  for (let i = 0; i < t.length; i++) {
+    const c = t[i];
+    if (q) { if (c === '"') { if (t[i + 1] === '"') { cur += '"'; i++; } else q = false; } else cur += c; }
+    else if (c === '"') q = true;
+    else if (c === ",") { row.push(cur); cur = ""; }
+    else if (c === "\n" || c === "\r") { if (c === "\r" && t[i + 1] === "\n") i++; row.push(cur); cur = ""; if (row.some(x => x !== "")) rows.push(row); row = []; }
+    else cur += c;
+  }
+  row.push(cur); if (row.some(x => x !== "")) rows.push(row);
+  return rows;
+}
+function importCSV(text){
+  const rows = parseCSV(text.replace(/^\uFEFF/, ""));
+  if (rows.length < 2) return "CSVの内容が読み取れませんでした。";
+  const h = rows[0].map(x => x.trim().toLowerCase()), col = re => h.findIndex(x => re.test(x));
+  const cD = col(/^(date|日付)$/), cK = col(/^(distance|距離)/), cT = col(/^(time|時間)$/), cH = col(/(avg hr|average hr|平均心拍)/), cY = col(/(activity type|アクティビティタイプ|種類)/), cN = col(/(title|タイトル)/);
+  if (cD < 0 || cK < 0 || cT < 0) return "日付・距離・時間の列が見つかりませんでした。列名：" + rows[0].join(" / ");
+  const items = []; let skipped = 0;
+  rows.slice(1).forEach(r => {
+    if (cY >= 0 && !/(run|ラン)/i.test(r[cY] || "")) { skipped++; return; }
+    const p = String(r[cT] || "").split(":").map(Number);
+    const sec = p.length === 3 ? p[0] * 3600 + p[1] * 60 + Math.round(p[2]) : p.length === 2 ? p[0] * 60 + Math.round(p[1]) : 0;
+    const hr = cH >= 0 ? parseInt(r[cH], 10) : NaN;
+    items.push({ date: String(r[cD] || "").slice(0, 10).replace(/\//g, "-"), km: parseFloat(String(r[cK] || "").replace(/,/g, "")), sec, hr: hr > 0 ? hr : null, name: cN >= 0 ? (r[cN] || "") : "", src: "garmin-csv", gid: null });
+  });
+  const res = addImported(items);
+  return "CSV取り込み: " + res.add + "件追加、重複 " + res.dup + "件スキップ、ランニング以外 " + skipped + "件。距離は、km表記として読みました（Garminの単位がマイルの場合は、ずれます）。";
+}
+$("#gCsv").addEventListener("change", async e => { const f = e.target.files[0]; if (!f) return; try { gOut.textContent = importCSV(await f.text()); } catch (x) { gOut.textContent = "CSVを読み込めませんでした。"; } e.target.value = ""; });
+(function(){ const m = gmeta(); syncPass(); gOut.textContent = gStatus() || "最初の1回だけ、「設定」タブでIntervals.icuのキーを登録します。"; })();
+function gReady(){ return !!(gKeyMem || localStorage.getItem(GK)); }
+const TABS = [["home", "ホーム", "M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"], ["record", "記録", "M4 6h16M4 12h16M4 18h10"], ["practice", "練習", "M5 21V4M5 4h11l-2 4 2 4H5"], ["settings", "設定", "M4 7h10M18 7h2M4 17h2M10 17h10M14 5v4M8 15v4"]];
+[[".hero", "home"], ["#guide", "home"], [".race", "practice"], ["#gcard", "record"], ["#form", "record"], ["#cheer", "record"], ["main>h2", "record"], ["#list", "record"], ["#profileForm", "settings"], [".status", "settings"]].forEach(([q, t]) => { const e = document.querySelector(q); if (e) e.dataset.tabs = t; });
+const navBar = document.createElement("nav"); navBar.className = "tabs"; navBar.setAttribute("aria-label", "メニュー");
+TABS.forEach(([k, t, d]) => { const b = document.createElement("button"); b.type = "button"; b.dataset.k = k; b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '"/></svg><span>' + t + '</span>'; b.addEventListener("click", () => setTab(k)); navBar.append(b); });
+document.body.append(navBar);
+function setTab(k){
+  document.querySelectorAll("[data-tabs]").forEach(e => e.classList.toggle("tabhide", e.dataset.tabs !== k));
+  navBar.querySelectorAll("button").forEach(b => b.setAttribute("aria-current", b.dataset.k === k ? "page" : "false"));
+  renderGuide(); try { window.scrollTo(0, 0); } catch (e) {}
+}
+function renderGuide(){
+  const ol = $("#guideList"); if (!ol) return; ol.textContent = "";
+  const steps = [
+    { t: "ターゲットレースを登録する", done: !!race, tab: "practice", b: "登録する" },
+    { t: "ランの記録を入れる（Garminから取り込み、または手入力）", done: runs.length > 0, tab: "record", b: "記録へ" },
+    { t: "練習メニューを作る", done: !!(race && race.comment), tab: "practice", b: "作成する" }
+  ];
+  const cur = steps.findIndex(x => !x.done);
+  const row = (num, text, ok, isCur, tab, btn) => {
+    const li = document.createElement("li");
+    const n = document.createElement("span"); n.className = "gnum" + (ok ? " ok" : isCur ? " cur" : ""); n.textContent = ok ? "✓" : num;
+    const t = document.createElement("span"); t.textContent = text;
+    li.append(n, t);
+    if (btn) { const b = document.createElement("button"); b.type = "button"; b.className = isCur ? "gbtn" : "gbtn sub"; b.textContent = btn; b.addEventListener("click", () => setTab(tab)); li.append(b); }
+    ol.append(li);
+  };
+  steps.forEach((x, i) => row(String(i + 1), x.t, x.done, i === cur, x.tab, x.done ? "" : x.b));
+  row("+", "Garminと連携する（任意・最初の1回だけ）", gReady(), false, "settings", gReady() ? "" : "設定する");
+  if (cur === -1) { const p = document.createElement("li"); p.className = "gdone"; p.textContent = "準備はできています。ランのあとは、「記録」タブから取り込んでください。"; ol.append(p); }
+}
+function grp(title, open, nodes){ const d = document.createElement("details"); d.className = "grp"; d.open = !!open; const sm = document.createElement("summary"); sm.textContent = title; const inner = document.createElement("div"); inner.className = "grpin"; nodes.filter(Boolean).forEach(n => inner.append(n)); d.append(sm, inner); return d; }
+(function(){
+  const f = $("#profileForm"), h2 = f.querySelector("h2"); h2.textContent = "設定";
+  const L = id => $(id).closest("label");
+  const noteOf = txt => [...f.querySelectorAll("p.note")].find(p => p.textContent.indexOf(txt) === 0);
+  h2.after(
+    grp("はじめの設定", true, [L("#pDev"), L("#pPref"), L("#pDialect"), L("#pPal"), L("#pAI")]),
+    grp("走力・体調（任意）", false, [L("#pRDist"), L("#pRTime"), L("#pDays"), L("#pHr"), L("#pPain"), L("#pInt"), L("#pRisk"), noteOf("自己ベスト"), $("#pbBox")]),
+    grp("デバイス連携", true, [f.querySelector(".gm")]),
+    grp("バックアップ", false, [noteOf("バックアップ"), f.querySelector(".bk")])
+  );
+  f.hidden = false;
+})();
+const _render0 = render; render = function(){ _render0(); renderGuide(); refreshCoach(); };
+if (location.protocol !== "https:") { const w0 = document.createElement("p"); w0.style.cssText = "padding:10px 12px;background:#fff3cd;color:#000;border-radius:8px;font-size:.85rem;margin:0 0 12px"; w0.textContent = "このページは、公開URL（https://…）以外で開かれています。保存・通信・暗号化が動かない場合があります。Safariで、公開URLから開いてください。"; document.querySelector("main").prepend(w0); }
+function devKey(){ return profile.dev || "garmin"; }
+function applyDevice(){
+  const dv = devKey(), nm = dv === "garmin" ? "Garmin" : dv === "huawei" ? "Huawei" : "";
+  const mk = ok => ok ? "✓ " : "○ ";
+  const s1 = !!profile.icuOk, s2 = gReady(), s3 = !!profile.icuOk;
+  const help = {
+    garmin: "連携は任意です。使わない場合は、手入力でも使えます。\n" + mk(s1) + "① Intervals.icuに登録し、設定ページの中のGarminの項目で、Garmin Connectと連携します。\n" + mk(s2) + "② 設定ページの下のほうにある「Developer Settings」で、APIキーを作り、下の欄に貼り付けます。\n" + mk(s3) + "③ 「接続テスト」を押します。",
+    huawei: "連携は任意です。使わない場合は、手入力でも使えます。\n" + mk(s1) + "① iPhoneに「Health Sync」アプリを入れ、Huawei HealthからIntervals.icuへ同期する設定をします（App Storeの説明による方法です。利用条件と料金は、各自で確認してください。私の側では、この連携を試していません）。\n" + mk(s2) + "② Intervals.icuの設定ページの下のほうにある「Developer Settings」で、APIキーを作り、下の欄に貼り付けます。\n" + mk(s3) + "③ 「接続テスト」を押します。",
+    other: "連携は使いません。「記録」タブで手入力するか、CSVから取り込みます。"
+  };
+  $("#devHelp").textContent = help[dv];
+  $("#gcTitle").textContent = nm ? nm + "の記録を取り込む" : "記録を取り込む";
+  $("#gSync").textContent = nm ? nm + "の記録を取り込む" : "";
+  $("#gSync").hidden = !nm; $("#gRenew2").hidden = !nm;
+  $("#gcDesc").textContent = nm ? "ウォッチで走ったあと、" + (dv === "garmin" ? "Garmin Connectアプリで同期し、" : "Huawei HealthとHealth Syncで同期し、") + "Intervals.icuに反映されてから、下のボタンを押します。直近60日のランが、自動で追加されます。連携は任意で、手入力でも使えます。" : "連携は使っていません。下の「記録を追加」で手入力するか、CSVから取り込みます。";
+  const qi = document.getElementById("qImport"); if (qi) { qi.textContent = nm ? "記録を取り込む" : ""; qi.hidden = !nm; }
+  const qr = document.getElementById("qRenew"); if (qr) qr.hidden = !nm;
+  const w = document.getElementById("welcome"); if (w) w.hidden = !!profile.setup;
+}
+const DLG = [
+  [["北海道"], { up: "なまら走ってるっしょ。", down: "今週はちょっと控えめだべさ。", fast: "速いっしょ。", slow: "遅いべさ。", ok: "この調子だべさ。本番まであと{n}日、無理しないでね。", care: "焦らなくて大丈夫だべさ。本番まであと{n}日、少しずつ詰めていくべさ。" }],
+  [["青森県", "岩手県", "秋田県"], { up: "よぐ走ってるなぁ。", down: "今週はちょっと控えめだなぁ。", fast: "速いなぁ。", slow: "遅いなぁ。", ok: "その調子だ。本番まであと{n}日、けっぱれ。", care: "焦らねくていいべ。本番まであと{n}日、少しずつ、けっぱれ。" }],
+  [["宮城県"], { up: "よく走ってるっちゃ。", down: "今週はちょっと控えめだっちゃ。", fast: "速いっちゃ。", slow: "遅いっちゃ。", ok: "この調子だっちゃ。本番まであと{n}日、無理しないでね。", care: "焦らなくていいっちゃ。本番まであと{n}日、少しずつ詰めていくっちゃ。" }],
+  [["山形県", "福島県"], { up: "よく走ってるべ。", down: "今週はちょっと控えめだべ。", fast: "速いべ。", slow: "遅いべ。", ok: "その調子だべ。本番まであと{n}日、無理しねぇでな。", care: "焦んなくていいべ。本番まであと{n}日、少しずつ詰めていくべ。" }],
+  [["茨城県"], { up: "よく走ってるっぺ。", down: "今週はちょっと控えめだっぺ。", fast: "速いっぺ。", slow: "遅いっぺ。", ok: "その調子だっぺ。本番まであと{n}日、無理しねぇでな。", care: "焦んなくていいっぺ。本番まであと{n}日、少しずつ詰めていくっぺ。" }],
+  [["神奈川県"], { up: "よく走ってるじゃん。", down: "今週はちょっと控えめじゃん。", fast: "速いじゃん。", slow: "遅いじゃん。", ok: "いい調子じゃん。本番まであと{n}日、無理しないでね。", care: "焦らなくていいじゃん。本番まであと{n}日、少しずつ詰めていこうよ。" }],
+  [["山梨県", "長野県"], { up: "よく走ってるずら。", down: "今週はちょっと控えめずら。", fast: "速いずら。", slow: "遅いずら。", ok: "この調子ずら。本番まであと{n}日、無理しないでね。", care: "焦らなくていいずら。本番まであと{n}日、少しずつ詰めていくずら。" }],
+  [["静岡県"], { up: "よく走ってるだら。", down: "今週はちょっと控えめだら。", fast: "速いだら。", slow: "遅いだら。", ok: "この調子だら。本番まであと{n}日、無理しないでね。", care: "焦らなくていいだら。本番まであと{n}日、少しずつ詰めていくだら。" }],
+  [["富山県"], { up: "よう走っとるちゃ。", down: "今週はちょっと控えめやちゃ。", fast: "速いちゃ。", slow: "遅いちゃ。", ok: "この調子やちゃ。本番まであと{n}日、無理せんといてね。", care: "焦らんでいいちゃ。本番まであと{n}日、少しずつ詰めていこまいけ。" }],
+  [["石川県"], { up: "よう走っとるげん。", down: "今週はちょっと控えめやげん。", fast: "速いげん。", slow: "遅いげん。", ok: "この調子やげん。本番まであと{n}日、無理せんと、がんばりまっし。", care: "焦らんでええげん。本番まであと{n}日、少しずつ詰めていきまっし。" }],
+  [["愛知県"], { up: "よう走っとるがね。", down: "今週はちょっと控えめだがね。", fast: "速いがね。", slow: "遅いがね。", ok: "この調子だがね。本番まであと{n}日、無理せんで、がんばりゃあ。", care: "焦らんでええがね。本番まであと{n}日、少しずつ詰めていきゃあ。" }],
+  [["京都府"], { up: "よう走ってはりますなぁ。", down: "今週はちょっと控えめどすなぁ。", fast: "速いどすなぁ。", slow: "遅いどすなぁ。", ok: "ええ調子どす。本番まであと{n}日、無理せんと、おきばりやす。", care: "焦らんでよろしおす。本番まであと{n}日、少しずつ詰めていかはったらよろしおす。" }],
+  [["大阪府", "兵庫県", "滋賀県", "奈良県", "和歌山県", "三重県"], { up: "よう走っとるやん。", down: "今週はちょっと控えめやな。", fast: "速いやん！", slow: "遅いな。", ok: "ええ調子やで。本番まであと{n}日、無理せんときや。", care: "焦らんでええで。本番まであと{n}日、ぼちぼち詰めていこか。" }],
+  [["岡山県"], { up: "もんげー走っとるなぁ。", down: "今週はちょっと控えめじゃなぁ。", fast: "速いなぁ。", slow: "遅いなぁ。", ok: "この調子じゃ。本番まであと{n}日、無理せんようにな。", care: "焦らんでええけん。本番まであと{n}日、ぼちぼち詰めていこう。" }],
+  [["広島県"], { up: "よう走っとるのう。", down: "今週はちょっと控えめじゃのう。", fast: "速いのう。", slow: "遅いのう。", ok: "この調子じゃけぇ。本番まであと{n}日、無理せんようにね。", care: "焦らんでええんよ。本番まであと{n}日、ぼちぼち詰めていこうや。" }],
+  [["山口県"], { up: "ぶち走っちょるね。", down: "今週はちょっと控えめじゃね。", fast: "速いね。", slow: "遅いね。", ok: "この調子ちゃ。本番まであと{n}日、無理せんでね。", care: "焦らんでええちゃ。本番まであと{n}日、ぼちぼち詰めていこう。" }],
+  [["徳島県", "香川県", "愛媛県"], { up: "よう走りよるなぁ。", down: "今週はちょっと控えめやなぁ。", fast: "速いなぁ。", slow: "遅いなぁ。", ok: "この調子やけん。本番まであと{n}日、無理せんようにね。", care: "焦らんでええけん。本番まであと{n}日、ぼちぼち詰めていこや。" }],
+  [["高知県"], { up: "よう走りゆうぜよ。", down: "今週はちょっと控えめぜよ。", fast: "速いぜよ。", slow: "遅いぜよ。", ok: "この調子ぜよ。本番まであと{n}日、無理せんと、気張りや。", care: "焦らんでえいがやき。本番まであと{n}日、ぼちぼち詰めていくぜよ。" }],
+  [["佐賀県", "長崎県", "熊本県"], { up: "よう走りよるばい。", down: "今週はちょっと控えめたい。", fast: "速かばい。", slow: "遅かたい。", ok: "その調子ばい。本番まであと{n}日、無理せんごとね。", care: "焦らんでよか。本番まであと{n}日、少しずつ詰めていこうたい。" }],
+  [["大分県"], { up: "よう走っちょるなぁ。", down: "今週はちょっと控えめじゃなぁ。", fast: "速いなぁ。", slow: "遅いなぁ。", ok: "この調子じゃ。本番まであと{n}日、無理せんようにな。", care: "焦らんでええんじゃ。本番まであと{n}日、ぼちぼち詰めていこう。" }],
+  [["宮崎県"], { up: "よう走っちょるちゃが。", down: "今週はちょっと控えめじゃが。", fast: "速いちゃが。", slow: "遅いちゃが。", ok: "この調子ちゃが。本番まであと{n}日、無理せんようにね。", care: "焦らんでもよかよ。本番まであと{n}日、ぼちぼち詰めていこう。" }],
+  [["鹿児島県"], { up: "よう走っちょっど。", down: "今週はちょっと控えめじゃっど。", fast: "速いじゃっど。", slow: "遅いじゃっど。", ok: "この調子じゃっど。本番まであと{n}日、無理せんで、きばいやんせ。", care: "焦らんでよか。本番まであと{n}日、少しずつ詰めて、きばいやんせ。" }],
+  [["沖縄県"], { up: "よく走ってるさー。", down: "今週はちょっと控えめだねー。", fast: "速いさー。", slow: "遅いねー。", ok: "この調子さー。本番まであと{n}日、なんくるないさー。", care: "焦らなくていいさー。本番まであと{n}日、ちばりよー。" }]
+];
+const DLG_BY = {}; DLG.forEach(([ps, o]) => ps.forEach(p => { DLG_BY[p] = o; }));
+function coachLines(){
+  const off = profile.dialect === "off", hk = profile.pref === "福岡県" && !off, dl = (off || hk) ? null : (DLG_BY[profile.pref] || null);
+  if (!runs.length) return [hk ? "まずは1件、記録ば入れてみようや。" : "まずは1件、記録を入れてみましょう。"];
+  const day = n => { const d = new Date(); d.setDate(d.getDate() - n); return keyOf(d); };
+  const sum = (a, b) => runs.filter(r => r.date >= day(a) && r.date <= day(b)).reduce((x, r) => x + r.km, 0);
+  const w0 = sum(6, 0), w1 = sum(13, 7), diff = w0 - w1;
+  const last = [...runs].sort((a, b) => b.date.localeCompare(a.date) || b.id - a.id)[0];
+  const lp = last.sec / last.km;
+  let gp = 0; if (race && race.goal) { const g = parseGoal(race.goal), km = parseFloat(race.dist); if (g && km) gp = g / km; }
+  const left = race ? daysUntil(race.date) : null;
+  const sg = (diff >= 0 ? "+" : "−") + Math.abs(diff).toFixed(1);
+  const tail1 = hk ? (w0 === 0 ? "今週はまだ走っとらんね。" : diff >= 0 ? "よう走りよるね。" : "今週はちょっと控えめやね。")
+    : (w0 === 0 ? "今週は、まだ走っていません。" : dl ? (diff >= 0 ? dl.up : dl.down) : (diff >= 0 ? "順調に走れています。" : "今週は、やや控えめです。"));
+  const L1 = "今週は" + w0.toFixed(1) + "km（先週比 " + sg + "km）。" + tail1;
+  const ds = last.date.slice(5).replace("-", "/") + " " + last.km.toFixed(2) + "km " + fmtPace(last.sec, last.km);
+  let L2;
+  if (gp) { const dd = Math.round(Math.abs(gp - lp)), fast = lp <= gp; L2 = "直近（" + ds + "）は、目標ペース " + fmtPace(gp, 1) + " より" + dd + "秒" + (hk ? (fast ? "速かばい。" : "遅かね。") : dl ? (fast ? dl.fast : dl.slow) : (fast ? "速いです。" : "遅いです。")); }
+  else L2 = "直近（" + ds + "）。" + (hk ? "目標タイムば登録すると、比べてあげるばい。" : "目標タイムを登録すると、比較できます。");
+  let L3;
+  if (left !== null && left >= 0) {
+    const onTrack = gp && lp <= gp;
+    L3 = hk ? (onTrack ? "その調子ばい。本番まであと" + left + "日、無理せんごとね。" : "焦らんでよか。本番まであと" + left + "日、少しずつ詰めていこうや。")
+      : dl ? (onTrack ? dl.ok : dl.care).replace("{n}", left)
+      : (onTrack ? "この調子です。本番まであと" + left + "日、無理せず進めましょう。" : "焦らずに。本番まであと" + left + "日、少しずつ詰めていきましょう。");
+  } else L3 = hk ? "次は、ターゲットレースば登録してみようや。" : "次は、ターゲットレースを登録してみましょう。";
+  return [L1, L2, L3];
+}
+function refreshCoach(){ const t = coachLines().join("\n"); ["cheer", "cheerHome"].forEach(id => { const e = document.getElementById(id); if (e) { e.textContent = t; e.hidden = !t; } }); }
+function calcLaps(time, dist, hr){
+  if (!Array.isArray(time) || !Array.isArray(dist) || time.length < 2 || time.length !== dist.length) return [];
+  const out = []; let k = 1, startT = time[0], hrSum = 0, hrN = 0;
+  for (let i = 0; i < dist.length; i++) {
+    const d = dist[i], t = time[i];
+    if (hr && hr[i] > 0) { hrSum += hr[i]; hrN++; }
+    while (d >= k * 1000) {
+      const d0 = i > 0 ? dist[i - 1] : 0, t0 = i > 0 ? time[i - 1] : time[0], f = d > d0 ? (k * 1000 - d0) / (d - d0) : 0, tk = t0 + f * (t - t0);
+      out.push({ k, sec: Math.round(tk - startT), hr: hrN ? Math.round(hrSum / hrN) : null });
+      startT = tk; hrSum = 0; hrN = 0; k++;
+    }
+  }
+  const lastD = dist[dist.length - 1], rest = lastD - (k - 1) * 1000;
+  if (rest >= 100) out.push({ k: k, sec: Math.round(time[time.length - 1] - startT), hr: hrN ? Math.round(hrSum / hrN) : null, part: Math.round(rest) });
+  return out;
+}
+async function iLaps(key, gid){
+  const id = encodeURIComponent(String(gid).replace(/^icu:/, "")), q = "types=time,distance,heartrate", h = { headers: { Authorization: iAuth(key) } };
+  let r = await fetch(IBASE + "/activity/" + id + "/streams.json?" + q, h);
+  if (!r.ok) r = await fetch(IBASE + "/activity/" + id + "/streams?" + q, h);
+  if (!r.ok) { const e = new Error("HTTP " + r.status); e.status = r.status; throw e; }
+  const j = await r.json(), pick = t => { const x = (Array.isArray(j) ? j : []).find(z => z.type === t); return x ? x.data : null; };
+  const laps = calcLaps(pick("time"), pick("distance"), pick("heartrate"));
+  if (!laps.length) throw new Error("NOLAPS");
+  return laps;
+}
+function lapTable(r){
+  const box = document.createElement("div"); box.className = "laps";
+  const h = document.createElement("div"); h.className = "lh"; h.textContent = "1kmごとのラップ（時系列データから計算）"; box.append(h);
+  r.laps.forEach(l => { const row = document.createElement("div"); row.className = "lr num"; row.textContent = (l.part ? "残り" + l.part + "m" : l.k + "km") + "　" + (l.part ? fmtPace(l.sec, l.part / 1000) : fmtPace(l.sec, 1)) + (l.hr ? "　" + l.hr + "bpm" : ""); box.append(row); });
+  return box;
+}
+const openLaps = new Set();
+async function toggleLaps(r){
+  if (openLaps.has(r.id)) { openLaps.delete(r.id); render(); return; }
+  if (!r.laps) {
+    gOut.textContent = "ラップを取得中…";
+    try { const k = await getKey(); r.laps = await iLaps(k.key, r.gid); const note = await afterOk(k); persist(); gOut.textContent = "ラップを取得しました。" + note; }
+    catch (e) { gOut.textContent = e && e.message === "NOLAPS" ? "この記録には、ラップを計算できる時系列データが、ありませんでした。" : gErr(e); return; }
+  }
+  openLaps.add(r.id); render();
+}
+$("#gRenew2").addEventListener("click", () => { setTab("settings"); $("#gRenew").click(); });
+(function(){
+  const hero = document.querySelector(".hero");
+  const brand = document.createElement("p"); brand.className = "brand"; brand.textContent = "大濠倶楽部"; hero.prepend(brand);
+  const ch = document.createElement("p"); ch.className = "cheer"; ch.id = "cheerHome"; ch.dataset.tabs = "home"; hero.after(ch);
+  const quick = document.createElement("div"); quick.className = "quick"; quick.dataset.tabs = "home";
+  const qi = document.createElement("button"); qi.type = "button"; qi.id = "qImport"; qi.addEventListener("click", () => $("#gSync").click());
+  const qr = document.createElement("button"); qr.type = "button"; qr.id = "qRenew"; qr.textContent = "キー更新"; qr.addEventListener("click", () => { setTab("settings"); $("#gRenew").click(); });
+  quick.append(qi, qr); ch.after(quick);
+  const f = $("#profileForm");
+  const wel = document.createElement("p"); wel.id = "welcome"; wel.className = "note"; wel.textContent = "はじめに、プロフィールを登録してください。空欄のままでも、保存できます。"; wel.style.cssText = "font-weight:700;color:var(--ink);background:var(--tint);padding:10px 12px;border-radius:10px"; f.querySelector("h2").after(wel);
+  const note = document.createElement("p"); note.className = "note"; note.textContent = "このアプリは、記録をサーバーに送りません。同じURLを開いた人にも、見えるのは、その人の端末の中の記録だけです。";
+  const wipe = document.createElement("button"); wipe.type = "button"; wipe.className = "bkbtn"; wipe.textContent = "この端末のデータをすべて消す"; let armed = false;
+  wipe.addEventListener("click", () => {
+    if (!armed) { armed = true; wipe.textContent = "もう一度押すと、記録・設定・キーを消します（元に戻せません）"; setTimeout(() => { armed = false; wipe.textContent = "この端末のデータをすべて消す"; }, 6000); return; }
+    armed = false; wipe.textContent = "この端末のデータをすべて消す";
+    ["runlog3.runs", "runlog3.race", "runlog3.profile", "runlog3.gkey", "runlog3.gmeta"].forEach(k => { try { localStorage.removeItem(k); } catch (e) {} });
+    runs = []; race = null; profile = {}; gKeyMem = ""; openLaps.clear(); fillProfile(); syncPass(); render(); setTab("settings"); gOut.textContent = "この端末のデータを消しました。";
+  });
+  [...f.querySelectorAll("details.grp")].pop().after(grp("プライバシーとデータ", false, [note, wipe]));
+  const dn = document.createElement("p"); dn.className = "note"; dn.textContent = "方言は、雰囲気の再現です。地域や世代で、言い方は違います。違和感があれば、「標準語」にできます。方言を用意していない都道府県（栃木・群馬・埼玉・千葉・東京・新潟・福井・岐阜・鳥取・島根）は、標準語で表示します。"; f.querySelector("details.grp .grpin").append(dn);
+})();
+setTab("home");
+(function(){ const ok = x => x ? "OK" : "NG"; $("#gDiag").textContent = "状態：プログラム 動作中 ／ https " + ok(location.protocol === "https:") + " ／ 通信機能 " + ok(typeof fetch === "function") + " ／ 暗号化 " + ok(!!(window.crypto && crypto.subtle)); })();
+function parseGoal(s){ if (!s) return 0; const p = String(s).split(":").map(Number); return p.length === 3 ? p[0] * 3600 + p[1] * 60 + p[2] : p.length === 2 ? p[0] * 60 + p[1] : 0; }
+function recentText(){
+  const d0 = new Date(); d0.setDate(d0.getDate() - 27);
+  const a = keyOf(d0);
+  const rs = runs.filter(r => r.date >= a).sort((x, y) => y.date.localeCompare(x.date)).slice(0, 10);
+  if (!rs.length) return "";
+  return "\n\n直近の個別ラン（最大10件）:\n" + rs.map(r => r.date + " " + r.km.toFixed(2) + "km " + fmtTime(r.sec) + " " + fmtPace(r.sec, r.km) + (r.hr ? " 平均心拍" + r.hr + "bpm" : "")).join("\n");
+}
+function refText(){
+  const L = [], km = parseFloat(race.dist);
+  if (profile.hrmax) { const m = Number(profile.hrmax); L.push("心拍ゾーン（最大心拍数に対する割合、Garmin標準の区分）: " + [[1, 50, 60], [2, 60, 70], [3, 70, 80], [4, 80, 90], [5, 90, 100]].map(z => "Z" + z[0] + " " + Math.round(m * z[1] / 100) + "–" + Math.round(m * z[2] / 100) + "bpm").join(" / ")); }
+  const g = parseGoal(race.goal);
+  if (g) L.push("目標ペース: " + fmtPace(g, km));
+  const t = profile.rDist && profile.rTime ? parseGoal(profile.rTime) : 0, rk = parseFloat(profile.rDist);
+  if (t && rk) {
+    L.push("直近レースのペース: " + fmtPace(t, rk));
+    if (rk !== km) { const e = Math.round(t * Math.pow(km / rk, 1.06)); L.push("直近レースからの換算タイム（Riegel式・指数1.06、推定値）: " + fmtTime(e) + "（" + fmtPace(e, km) + "）"); }
+  }
+  return L.length ? "\n\n参考値（計算済み）:\n" + L.join("\n") : "";
+}
+function profileText(){
+  const L = [];
+  if (profile.rDist && profile.rTime) L.push("直近のレース結果: " + (DIST[profile.rDist] || profile.rDist + "km") + " " + profile.rTime);
+  PBS.forEach(([k, t]) => { const v = (profile.pb || {})[k]; if (v) L.push("自己ベスト " + t + ": " + v); });
+  if (profile.days) L.push("週に走れる日数: " + profile.days + "日");
+  if (profile.hrmax) L.push("最大心拍数: " + profile.hrmax + "bpm");
+  if (profile.intensity) L.push("希望する練習強度（5段階、1=かなり軽め〜5=かなり高め）: " + profile.intensity);
+  if (profile.risk) L.push("リスク許容度: " + ({ low: "低（故障を避け、堅実に）", mid: "中（標準）", high: "高（攻めたメニューも可）" })[profile.risk]);
+  if (profile.pain === "yes") L.push("現在の痛みや違和感: あり"); else if (profile.pain === "no") L.push("現在の痛みや違和感: なし");
+  return "\n\nプロフィール（記載のない項目は不明）:\n" + (L.length ? L.join("\n") : "入力なし");
+}
+$("#profileForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const msg = $("#pMsg"), rDist = $("#pRDist").value, rTime = $("#pRTime").value, hrRaw = $("#pHr").value, hr = parseInt(hrRaw, 10);
+  if (hrRaw && !(hr >= 120 && hr <= 230)) { msg.textContent = "最大心拍数は120〜230の範囲で入力してください。"; return; }
+  if (rDist && !rTime) { msg.textContent = "レース結果のタイムを選んでください。"; return; }
+  if (!rDist && rTime) { msg.textContent = "レース結果の種目を選んでください。"; return; }
+  const wasSetup = !!profile.setup; const pb = {}; PBS.forEach(([k]) => { if (pbEls[k].value) pb[k] = pbEls[k].value; });
+  profile = { ...profile, rDist, rTime: rDist ? rTime : "", days: $("#pDays").value, hrmax: hrRaw ? hr : "", pain: $("#pPain").value, ai: $("#pAI").value, dev: $("#pDev").value, dialect: $("#pDialect").value, pal: $("#pPal").value, setup: true, pref: $("#pPref").value, intensity: $("#pInt").value, risk: $("#pRisk").value, pb };
+  persist(); msg.textContent = "保存しました。"; updateMypage(); setMypage(false); applyDevice(); render(); if (!wasSetup) setTab("home");
+  setTimeout(() => { msg.textContent = ""; }, 3000);
+});
+fillProfile();
+$("#form").addEventListener("submit", e => {
+  e.preventDefault();
+  const date = $("#date").value, km = parseFloat($("#km").value);
+  const min = parseInt($("#min").value || "0", 10), s = parseInt($("#sec").value || "0", 10);
+  const sec = parseInt($("#hr").value || "0", 10) * 3600 + min * 60 + s;
+  if (!date) return $("#err").textContent = "日付を入力してください。";
+  if (!(km > 0)) return $("#err").textContent = "距離は0より大きい数値を入力してください。";
+  if (!(sec > 0) || s > 59) return $("#err").textContent = "時間を分と秒（0〜59）で入力してください。";
+  $("#err").textContent = "";
+  const hrRaw = $("#avgHr").value, hr = parseInt(hrRaw, 10);
+  if (hrRaw && !(hr >= 40 && hr <= 230)) return $("#err").textContent = "平均心拍数は40〜230の範囲で入力してください。";
+  const rec = { date, km: Math.round(km * 100) / 100, sec, hr: hrRaw ? hr : null, memo: $("#memo").value.trim() };
+  const idx = editingRun ? runs.findIndex(x => x.id === editingRun) : -1;
+  if (idx >= 0) runs[idx] = { ...runs[idx], ...rec }; else runs.push({ id: Date.now(), ...rec });
+  const wasEditRun = idx >= 0; editingRun = null; syncRunForm();
+  persist();
+  ["km", "memo", "avgHr"].forEach(id => $("#" + id).value = "");
+  ["hr", "min", "sec"].forEach(id => $("#" + id).value = "0");
+  if (wasEditRun) $("#date").value = todayStr();
+  (async () => { if (builtin()) { if (!wasEditRun) await cheerOnly(); if (race && daysUntil(race.date) >= 0) $("#suggest").click(); } })();
+  render();
+});
+
+
+try { if (!localStorage.getItem("runlog3.migrated")) { if (!localStorage.getItem(KEY)) { [["runlog.v1", KEY], ["runlog.race.v1", RKEY], ["runlog.profile.v1", "runlog3.profile"]].forEach(([a, b]) => { const v = localStorage.getItem(a); if (v != null) localStorage.setItem(b, v); }); try { window.__migN = JSON.parse(localStorage.getItem(KEY) || "[]").length; } catch (e) {} } localStorage.setItem("runlog3.migrated", "1"); } } catch(e){}
+runs = lsLoad();
+race = raceLoad();
+try { profile = JSON.parse(localStorage.getItem("runlog3.profile") || "{}") || {}; } catch(e){ profile = {}; }
+fillProfile();
+setStatus("記録はこの端末のブラウザに保存されます。");
+if (window.__migN) setStatus("以前の版の記録 " + window.__migN + "件を、この版に取り込みました。以前の版のデータは、そのまま残っています。");
+setTab(profile.setup ? "home" : "settings"); applyDevice();
+render();
+
 </script>
 </body>
 </html>
