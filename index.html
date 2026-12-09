@@ -189,6 +189,7 @@ button.gsub{background:none;border:0;font:inherit;color:var(--blue);text-decorat
 :root[data-pal="blue"]:not([data-theme="light"]){--accent:#7fb0ff;--accent-ink:#07142b;--bar:#2a4a80;--hero-a:#1e4fa8;--hero-b:#0c2a5e;--tint:#14253f;--warm:#ffa45c}
 :root[data-pal="sunset"]:not([data-theme="light"]){--accent:#ffa06b;--accent-ink:#2b1306;--bar:#6a4630;--hero-a:#9a3a12;--hero-b:#5a1f08;--tint:#3a2216;--warm:#5fd1c8}
 }
+.gmsg{white-space:pre-line}
 </style>
 </head>
 <body>
@@ -790,13 +791,21 @@ function gErr(e){
   if (e && (e.status === 401 || e.status === 403)) return "キーが違うか、期限切れです。「キー更新」で作り直してください。（コード " + e.status + "）";
   if (e && e.status) return "Garminからエラーが返りました（コード " + e.status + "）。";
   if (m.indexOf("TOKENSHAPE") === 0) return "予期しない応答でした（" + m.slice(11) + "）。";
-  return "Garminに接続できませんでした。Safariのプライベートブラウズでは、通信が止まることがあります。通常のタブで、もう一度、お試しください。それでも接続できない場合は、CSVの取り込みをお使いください。（詳細：" + (e && e.name) + " / " + m + "）";
+  return "Garminに接続できませんでした。（詳細：" + (e && e.name) + " / " + m + "）";
+}
+async function gDiag(){
+  try { await fetch(GBASE + "/", { mode: "no-cors", cache: "no-store" }); return "【診断】Garminのサーバーまでは、通信が届いています。Garminの許可（CORS）がないため、ブラウザが応答の受け取りを止めています。この方法（ページから直接つなぐ）では、接続できません。CSVの取り込みをお使いください。"; }
+  catch (e) { return "【診断】Garminのサーバーまで、通信が届いていません。コンテンツブロッカー、Safariのプライベートブラウズ、回線の影響の可能性があります。通常のタブで、Wi-Fiとモバイル回線を切り替えて、もう一度、お試しください。"; }
+}
+function gFail(msg, e){
+  const base = gErr(e), m = (e && e.message) || ""; msg.textContent = base;
+  if (e && !e.status && !/^(NOKEY|PASS|BADPASS|TOKENSHAPE)/.test(m)) gDiag().then(t => { msg.textContent = base + "\n" + t; });
 }
 $("#gTest").addEventListener("click", () => toast("接続テストを開始しました…"));
 $("#gTest").addEventListener("click", async () => {
   const msg = gOut; msg.textContent = "接続中…";
   try { const k = await getKey(), t = await gToken(k.key); await gActivities(t, 1); const note = await afterOk(k); msg.textContent = "接続できました。" + note + gStatus(); syncPass(); profile.gOk = true; persist(); applyDevice(); }
-  catch (e) { msg.textContent = gErr(e); }
+  catch (e) { gFail(msg, e); }
 });
 $("#gSync").addEventListener("click", async () => {
   if (!gReady() && !$("#gKey").value.trim()) { setTab("settings"); gOut.textContent = "最初の1回だけ、Garminのキーを登録します。キーを貼り付けて、「接続テスト」を押してください。"; $("#gKey").focus(); return; }
@@ -806,7 +815,7 @@ $("#gSync").addEventListener("click", async () => {
     const runsOnly = list.map(gMap).filter(x => /run/i.test(x.type) && x.km > 0);
     const r = addImported(runsOnly); profile.gOk = true; persist(); applyDevice();
     msg.textContent = (list.length === 0 ? "接続はできましたが、記録が0件でした。Garmin Connectアプリで同期されているか、確認してください。" : "") + "直近 " + list.length + "件のうち、ランニング " + runsOnly.length + "件。追加 " + r.add + "件、重複スキップ " + r.dup + "件" + (r.linked ? "（うち " + r.linked + "件は、Garminの記録と紐付けました）" : "") + "。" + note; syncPass();
-  } catch (e) { msg.textContent = gErr(e); }
+  } catch (e) { gFail(msg, e); }
 });
 $("#gRenew").addEventListener("click", () => {
   try { localStorage.removeItem(GK); localStorage.removeItem(GM); } catch (e) {}
